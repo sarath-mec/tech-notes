@@ -115,6 +115,49 @@ Most of the interesting code is in how `DWSCANNER.sql` generates SQL. No check i
 
 **[Dynamic SQL Explained](Dynamic%20SQL%20Explained.md)** walks through each generated statement with real examples.
 
+## Companion: real-time time dimension (`DAY_DIM.sql`)
+
+BI Apps was a **nightly batch** warehouse. ETL loaded `W_DAY_D` and the other calendar tables, then looked up a `*_DT_WID` surrogate key for every date on every fact row. That only works when an ETL run sits between the source and the report.
+
+[`DAY_DIM.sql`](sql/DAY_DIM.sql) was the alternative for **real-time BI**: OBIEE reporting directly on the transactional tables (EBS), where no ETL computes `DATE_WID`s. It removes the need for ETL in two ways.
+
+**1. The whole calendar is one short SQL statement.** No load job and no seed file: a row generator on `DUAL` produces every date, and every attribute is derived inline.
+
+```sql
+CREATE MATERIALIZED VIEW RT_DIM_DAY BUILD IMMEDIATE AS
+SELECT DIM_DATE                         AS CAL_DATE,
+       TO_CHAR(DIM_DATE,'MM')           AS CAL_MONTH,
+       TO_CHAR(DIM_DATE,'YYYY')         AS CAL_YEAR,
+       RTRIM(TO_CHAR(DIM_DATE,'Day'))   AS DAY_NAME,
+       1 + DIM_DATE - TRUNC(DIM_DATE,'YY') AS DAY_OF_YEAR,
+       ...
+       DIM_DATE                         AS ROW_START_TIME,
+       DIM_DATE + 1                     AS ROW_END_TIME
+FROM (SELECT DATE '1990-01-01' + ROWNUM - 1 AS DIM_DATE
+      FROM DUAL CONNECT BY ROWNUM < DATE '2020-12-31' - DATE '1990-01-01');
+```
+
+It is materialized once, with a unique index on the date and bitmap indexes on the low-cardinality attributes, so OBIEE gets warehouse-style star-join performance. Week, month, quarter and year are **plain views** over the same table, each filtered to the row that starts its period (`DAY_NAME='Sunday'`, `DAY_OF_MONTH='01'`, …). There is one source of truth and nothing to keep in sync.
+
+**2. Join on a time range, not a surrogate key.** Every level exposes `ROW_START_TIME` / `ROW_END_TIME` as a half-open interval, and the RPD joins the source table's raw timestamp straight to it:
+
+```sql
+fact.CREATION_DATE >= dim.ROW_START_TIME AND fact.CREATION_DATE < dim.ROW_END_TIME
+```
+
+- **No WID lookup.** A transaction is reportable as soon as it is committed.
+- **No `TRUNC()` on the fact column**, so indexes on the OLTP date column can still be used, and timestamps with a time-of-day fall into the right day.
+- **Any level joins directly.** A fact can join to `RT_DIM_MONTH` or `RT_DIM_YEAR` at that grain with the same predicate.
+
+The same idea extends to the **fiscal calendar**. `RT_DIM_GL_PERIOD` reads EBS `GL_PERIODS` directly and derives quarter and year end dates with `MAX() OVER (PARTITION BY …)`. `RT_DIM_GL_PERIOD_DAY` expands each period into days by range-joining `RT_DIM_DAY`. Reports must filter on `PERIOD_SET_NAME`, `PERIOD_TYPE` and `ADJUSTMENT_PERIOD_FLAG`, because adjustment periods overlap regular ones.
+
+| | BI Apps (nightly batch) | `DAY_DIM.sql` (real-time) |
+|---|---|---|
+| Calendar build | ETL load of `W_DAY_D` and others | one `CONNECT BY` query, materialized once |
+| Fact → date join | `*_DT_WID = ROW_WID` (ETL lookup) | `timestamp >= ROW_START_TIME AND < ROW_END_TIME` |
+| Data latency | last ETL run | committed transaction |
+| Fiscal calendar | ETL from `GL_PERIODS` | view over `GL_PERIODS` |
+
 ## Design notes
 
 - **One physical table, many views.** Almost all configuration and state lives in a single key-value table, `X_DWS_MASTER`, discriminated by `RESULT_TYPE` (`#STATUS#`, `#PARAM#`, `#RUN#`, `#MODULE#`, `#OWNER#`, `WID_CHECK`…). Typed, *updatable* views (`X_DWS_STATUS`, `X_DWS_MODULE`, `X_DWS_WID`, `X_DWS_CHECK`, `X_DWS_RUN`, `X_DWS_PARAM`) give each slice meaningful column names. Installing into a customer's warehouse schema only adds four tables. The layout is documented in the `<DUMMY>` block of `DWS_QUERIES.xml`.
@@ -131,4 +174,10 @@ This is an archive, so the code has not been fixed. Some issues found while writ
 - In the SCD2 summary query, `COUNT(BITAND(FLG,n))` counts every row, because `BITAND` returns `0`, not `NULL`. Each per-rule count therefore equals the total. It should be `COUNT(NULLIF(BITAND(FLG,n),0))`. Every SCD message also prints `L_STD_COL` as its count.
 - The "delete removed columns" step in `DWS_SETUP.sql` compares `U.COLUMN_NAME = U.COLUMN_NAME` (should be `M.`), so it never removes anything.
 - The global-currency exchange-rate subqueries don't prefix `W_EXCH_RATE_G`/`W_GLOBAL_CURR_G` with the schema owner, unlike the local-currency one.
+- `DAY_DIM.sql`:
+  - `CAL_QTR` is `CEIL(MM/4)`. It should be `CEIL(MM/3)`, because April currently falls in Q1.
+  - The row generator stops at 30-Dec-2020 (an off-by-one in `ROWNUM <`), and the range ended in 2020 anyway.
+  - `CAL_WEEK` is `00` when 1 January is a Sunday.
+  - `'Day'` and `TRUNC(…,'Day')` depend on `NLS_DATE_LANGUAGE`/`NLS_TERRITORY`, so the `DAY_NAME='Sunday'` filter is locale-sensitive.
+  - `RT_DIM_GL_PERIOD_DAY.YEAR_END_DATE` is mapped from `YEAR_START_DATE`.
 - Table/column names are concatenated straight into SQL. They come from the data dictionary rather than user input, but a modern version would use `DBMS_ASSERT.ENQUOTE_NAME`.
