@@ -1,0 +1,13 @@
+parent_id	child_id	child_attr	child_qty
+-1	P00001	Root Finished Good	1
+-1	P00002	Root Finished Good	1
+P00002	P00003	Finished Good - Serialized Buy	1
+P00004	P00005	Finished Good - Serialized Buy	1
+P00006	P00007	Subassembly	8
+P00008	P00009	Subassembly	1
+P00002	P00009	Finished Good - Serialized Buy	1
+P00001	P00004	Finished Good - Serialized Buy	1
+P00003	P00006	Finished Good - Serialized Buy	1
+P00010	P00004	Finished Good - Serialized Buy	1
+P00005	P00007	Subassembly	8
+P00001	P00008	Finished Good - Serialized Buy	1

@@ -1,0 +1,13 @@
+child_id	parent_id	child_attr	root_number	product_of_quantity	path
+P00009	P00008	Subassembly	P00001	1	>P00001(1.0)>P00008(1.0)>P00009(1.0)
+P00001	-1	Root Finished Good	P00001	1	>P00001(1.0)
+P00006	P00003	Finished Good - Serialized Buy	P00002	1	>P00002(1.0)>P00003(1.0)>P00006(1.0)
+P00008	P00001	Finished Good - Serialized Buy	P00001	1	>P00001(1.0)>P00008(1.0)
+P00005	P00004	Finished Good - Serialized Buy	P00001	1	>P00001(1.0)>P00004(1.0)>P00005(1.0)
+P00002	-1	Root Finished Good	P00002	1	>P00002(1.0)
+P00009	P00002	Finished Good - Serialized Buy	P00002	1	>P00002(1.0)>P00009(1.0)
+P00004	P00010	Finished Good - Serialized Buy	P00004	1	>P00004(1.0)
+P00003	P00002	Finished Good - Serialized Buy	P00002	1	>P00002(1.0)>P00003(1.0)
+P00004	P00001	Finished Good - Serialized Buy	P00001	1	>P00001(1.0)>P00004(1.0)
+P00007	P00006	Subassembly	P00002	8	>P00002(1.0)>P00003(1.0)>P00006(1.0)>P00007(8.0)
+P00007	P00005	Subassembly	P00001	8	>P00001(1.0)>P00004(1.0)>P00005(1.0)>P00007(8.0)

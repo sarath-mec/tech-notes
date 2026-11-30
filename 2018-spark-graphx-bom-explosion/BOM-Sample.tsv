@@ -1,0 +1,1748 @@
+parent_id	child_id	child_attr	child_qty
+-1	P00001	Root Finished Good	1
+-1	P00011	Root Finished Good	1
+-1	P00002	Root Finished Good	1
+P00012	P00013	Subassembly	2
+P00014	P00015	Subassembly	2.3
+P00014	P00016	Subassembly	2.3
+P00017	P00018	Subassembly	1
+P00019	P00020	Subassembly	0.03
+P00021	P00022	Subassembly	0.01
+P00023	P00024	Subassembly	1
+P00025	P00026	Subassembly	0
+P00027	P00023	Subassembly	1
+P00028	P00025	Subassembly	1
+P00029	P00030	Subassembly	1
+P00031	P00032	Finished Good - Serialized Buy	1
+P00033	P00034	Subassembly	1
+P00035	P00036	Finished Good - Serialized Buy	1
+P00037	P00038	Subassembly	1
+P00039	P00040	Subassembly	2
+P00041	P00042	Subassembly	1
+P00043	P00044	Purchased Inspection	0
+P00045	P00046	Subassembly	1
+P00047	P00048	Subassembly	3
+P00049	P00050	Finished Good - Serialized Buy	1
+P00051	P00052	Finished Good - Serialized Buy	1
+P00053	P00054	Finished Good - Serialized Buy	1
+P00055	P00056	Subassembly	1
+P00057	P00058	Subassembly	0.01
+P00059	P00032	Purchased No Inspection	1
+P00054	P00060	Subassembly	0.02
+P00054	P00061	Subassembly	0
+P00062	P00063	Purchased Inspection	4
+P00062	P00064	Purchased Inspection	1
+P00062	P00065	Purchased Inspection	1
+P00062	P00066	Purchased Inspection	1
+P00062	P00067	Purchased Inspection	1
+P00062	P00068	Purchased Inspection	1
+P00062	P00069	Purchased Inspection	1
+P00062	P00070	Purchased Inspection	1
+P00071	P00072	Purchased Inspection	1
+P00071	P00073	Purchased Inspection	1
+P00071	P00074	Purchased Inspection	1
+P00075	P00076	Subassembly	1
+P00077	P00078	Subassembly	0.01
+P00077	P00079	Subassembly	0.03
+P00077	P00080	Subassembly	1
+P00081	P00082	Subassembly	1
+P00083	P00084	Subassembly	1.2
+P00085	P00086	Subassembly	0.15
+P00087	P00088	Subassembly	1
+P00087	P00089	Subassembly	1
+P00090	P00091	Purchased No Inspection	1
+P00090	P00092	Purchased No Inspection	1
+P00093	P00094	Subassembly	3
+P00093	P00095	Subassembly	1
+P00093	P00017	Subassembly	1
+P00096	P00097	Subassembly	1
+P00098	P00099	Subassembly	1
+P00100	P00101	Subassembly	1
+P00102	P00103	Purchased Inspection	1
+P00102	P00104	Purchased Inspection	1
+P00102	P00105	Purchased Inspection	4
+P00102	P00106	Purchased Inspection	3
+P00102	P00107	Purchased Inspection	7
+P00102	P00108	Purchased Inspection	2
+P00109	P00110	Subassembly	1
+P00111	P00112	Subassembly	1
+P00113	P00114	Subassembly	1
+P00115	P00116	Subassembly	1
+P00115	P00117	Subassembly	1
+P00115	P00118	Subassembly	1
+P00115	P00119	Subassembly	1
+P00115	P00120	Subassembly	1
+P00115	P00121	Subassembly	1
+P00115	P00122	Subassembly	3
+P00123	P00124	Subassembly	2
+P00125	P00126	Phantom Item	1
+P00125	P00127	Phantom Item	1
+P00128	P00129	Subassembly	0.25
+P00128	P00130	Subassembly	0.25
+P00131	P00132	Subassembly	0
+P00133	P00134	Phantom Item	1
+P00135	P00136	Subassembly	1
+P00135	P00137	Subassembly	1
+P00138	P00139	Subassembly	1
+P00138	P00140	Subassembly	1
+P00141	P00142	Subassembly	1
+P00143	P00144	Finished Good - Serialized Buy	1
+P00145	P00146	Finished Good - Serialized Buy	1
+P00147	P00148	Finished Good - Serialized Buy	1
+P00149	P00150	Phantom Item	0.02
+P00149	P00151	Phantom Item	1
+P00152	P00153	Subassembly	0.22
+P00152	P00154	Subassembly	1
+P00148	P00155	Subassembly	1
+P00148	P00156	Subassembly	1
+P00148	P00034	Subassembly	1
+P00148	P00154	Subassembly	1
+P00146	P00157	Subassembly	0.25
+P00158	P00159	Subassembly	1
+P00160	P00158	Subassembly	1
+P00161	P00138	Subassembly	1
+P00162	P00163	Phantom Item	5
+P00162	P00164	Phantom Item	1
+P00162	P00165	Phantom Item	1
+P00162	P00166	Phantom Item	1
+P00162	P00167	Phantom Item	1
+P00168	P00162	Subassembly	1
+P00168	P00169	Subassembly	0.25
+P00168	P00170	Subassembly	0.25
+P00171	P00172	Finished Good - Serialized Buy	1
+P00172	P00173	Finished Good - Serialized Buy	1
+P00174	P00175	Finished Good - Serialized Buy	2
+P00176	P00100	Subassembly	1
+P00177	P00178	Subassembly	1
+P00130	P00133	Subassembly	1
+P00179	P00180	Subassembly	1
+P00181	P00182	Purchased Inspection	1
+P00183	P00184	Purchased Inspection	4
+P00183	P00185	Purchased Inspection	23
+P00183	P00186	Purchased Inspection	3
+P00183	P00187	Purchased Inspection	1
+P00183	P00188	Purchased Inspection	3
+P00183	P00189	Purchased Inspection	1
+P00183	P00190	Purchased Inspection	64
+P00183	P00191	Purchased Inspection	1
+P00183	P00192	Purchased Inspection	8
+P00183	P00193	Purchased Inspection	1
+P00183	P00194	Purchased Inspection	2
+P00183	P00195	Purchased Inspection	1
+P00183	P00196	Purchased Inspection	24
+P00183	P00197	Purchased Inspection	7
+P00183	P00198	Purchased Inspection	21
+P00183	P00199	Purchased Inspection	1
+P00200	P00201	Finished Good - Serialized Buy	1
+P00202	P00203	Subassembly	2
+P00202	P00161	Subassembly	1
+P00202	P00204	Subassembly	2
+P00202	P00205	Subassembly	3
+P00206	P00207	Finished Good - Serialized Buy	1
+P00208	P00133	Subassembly	1
+P00169	P00133	Subassembly	1
+P00209	P00210	Purchased Inspection	12
+P00209	P00211	Purchased Inspection	3
+P00209	P00212	Purchased Inspection	7
+P00209	P00213	Purchased Inspection	19
+P00209	P00214	Purchased Inspection	4
+P00209	P00215	Purchased Inspection	24
+P00209	P00216	Purchased Inspection	4
+P00209	P00217	Purchased Inspection	4
+P00209	P00218	Purchased Inspection	4
+P00209	P00219	Purchased Inspection	1
+P00209	P00220	Purchased Inspection	2
+P00209	P00221	Purchased Inspection	1
+P00209	P00222	Purchased Inspection	33
+P00209	P00223	Purchased Inspection	4
+P00209	P00224	Purchased Inspection	1
+P00209	P00225	Purchased Inspection	1
+P00209	P00226	Purchased Inspection	6
+P00209	P00227	Purchased Inspection	2
+P00209	P00228	Purchased Inspection	4
+P00209	P00229	Purchased Inspection	4
+P00209	P00230	Purchased Inspection	4
+P00209	P00231	Purchased Inspection	1
+P00209	P00232	Purchased Inspection	1
+P00209	P00233	Purchased Inspection	19
+P00209	P00234	Purchased Inspection	7
+P00209	P00235	Purchased Inspection	4
+P00209	P00236	Purchased Inspection	7
+P00209	P00237	Purchased Inspection	1
+P00209	P00238	Purchased Inspection	2
+P00209	P00239	Purchased Inspection	4
+P00209	P00240	Purchased Inspection	1
+P00209	P00241	Purchased Inspection	3
+P00209	P00242	Purchased Inspection	4
+P00209	P00243	Purchased Inspection	1
+P00209	P00244	Purchased Inspection	65
+P00209	P00245	Purchased Inspection	4
+P00209	P00246	Purchased Inspection	1
+P00209	P00247	Purchased Inspection	10
+P00209	P00248	Purchased Inspection	3
+P00209	P00249	Purchased Inspection	4
+P00209	P00250	Purchased Inspection	2
+P00209	P00251	Purchased Inspection	2
+P00209	P00252	Purchased Inspection	93
+P00209	P00253	Purchased Inspection	6
+P00209	P00192	Purchased Inspection	8
+P00209	P00254	Purchased Inspection	3
+P00209	P00255	Purchased Inspection	1
+P00209	P00256	Purchased Inspection	4
+P00209	P00257	Purchased Inspection	1
+P00209	P00258	Purchased Inspection	4
+P00209	P00259	Purchased Inspection	1
+P00209	P00260	Purchased Inspection	10
+P00261	P00262	Subassembly	24
+P00261	P00263	Subassembly	2
+P00261	P00264	Subassembly	4
+P00261	P00265	Subassembly	13
+P00261	P00266	Subassembly	1
+P00261	P00267	Subassembly	3
+P00261	P00268	Subassembly	4
+P00261	P00269	Subassembly	3
+P00261	P00270	Subassembly	2
+P00261	P00271	Subassembly	1
+P00261	P00272	Subassembly	2
+P00273	P00274	Subassembly	0.3
+P00273	P00275	Subassembly	10
+P00273	P00276	Subassembly	3
+P00273	P00277	Subassembly	25
+P00273	P00278	Subassembly	4
+P00273	P00279	Subassembly	2
+P00280	P00281	Subassembly	20.5
+P00280	P00282	Subassembly	1
+P00280	P00283	Subassembly	1
+P00280	P00284	Subassembly	1
+P00285	P00040	Subassembly	10
+P00006	P00286	Subassembly	2
+P00005	P00287	Subassembly	1
+P00005	P00288	Subassembly	1
+P00005	P00289	Subassembly	1
+P00005	P00290	Subassembly	37
+P00003	P00206	Finished Good - Serialized Buy	2
+P00002	P00003	Finished Good - Serialized Buy	1
+P00001	P00291	Finished Good - Serialized Buy	1
+P00004	P00005	Finished Good - Serialized Buy	1
+P00004	P00292	Finished Good - Serialized Buy	1
+P00293	P00294	Subassembly	1
+P00293	P00295	Subassembly	2
+P00293	P00296	Subassembly	1
+P00293	P00297	Subassembly	1
+P00298	P00040	Subassembly	43
+P00298	P00299	Subassembly	3
+P00298	P00297	Subassembly	1
+P00300	P00301	Subassembly	2
+P00300	P00302	Subassembly	1
+P00300	P00303	Subassembly	0.01
+P00304	P00299	Subassembly	3
+P00304	P00305	Subassembly	1
+P00304	P00282	Subassembly	1
+P00304	P00306	Subassembly	5
+P00304	P00307	Subassembly	1
+P00308	P00309	Purchased Inspection	1
+P00310	P00311	Phantom Item	1
+P00312	P00313	Phantom Item	1
+P00207	P00290	Phantom Item	6
+P00292	P00314	Subassembly	1
+P00315	P00316	Phantom Item	2
+P00315	P00317	Phantom Item	2
+P00315	P00318	Phantom Item	2
+P00319	P00320	Phantom Item	1
+P00321	P00322	Phantom Item	1
+P00323	P00324	Subassembly	1
+P00325	P00326	Subassembly	1
+P00327	P00326	Subassembly	1
+P00328	P00326	Subassembly	1
+P00329	P00330	Subassembly	0.01
+P00331	P00332	Phantom Item	0.02
+P00333	P00326	Subassembly	1
+P00334	P00335	Subassembly	1
+P00017	P00020	Subassembly	1
+P00017	P00336	Subassembly	1
+P00017	P00337	Subassembly	0
+P00021	P00338	Subassembly	1
+P00021	P00339	Subassembly	0.2
+P00021	P00340	Subassembly	1
+P00021	P00061	Subassembly	0.2
+P00023	P00341	Subassembly	1
+P00342	P00343	Subassembly	1
+P00027	P00344	Subassembly	1
+P00028	P00345	Subassembly	0.01
+P00028	P00029	Subassembly	1
+P00336	P00346	Subassembly	1
+P00347	P00348	Phantom Item	1
+P00349	P00350	Phantom Item	1
+P00351	P00329	Finished Good - Serialized Buy	1
+P00173	P00352	Phantom Item	1
+P00173	P00353	Phantom Item	2
+P00354	P00355	Subassembly	9.3
+P00354	P00356	Subassembly	1
+P00266	P00357	Subassembly	2
+P00266	P00040	Subassembly	2
+P00358	P00357	Subassembly	2
+P00359	P00357	Subassembly	2
+P00359	P00355	Subassembly	10.26
+P00360	P00361	Finished Good - Serialized Buy	1
+P00360	P00041	Finished Good - Serialized Buy	1
+P00360	P00362	Finished Good - Serialized Buy	1
+P00360	P00363	Finished Good - Serialized Buy	1
+P00364	P00365	Subassembly	1
+P00043	P00366	Purchased Inspection	1
+P00043	P00367	Purchased Inspection	0
+P00047	P00079	Subassembly	2
+P00049	P00052	Finished Good - Serialized Buy	1
+P00049	P00368	Finished Good - Serialized Buy	0
+P00051	P00369	Finished Good - Serialized Buy	0
+P00051	P00370	Finished Good - Serialized Buy	1
+P00053	P00371	Finished Good - Serialized Buy	0.5
+P00053	P00372	Finished Good - Serialized Buy	0.04
+P00057	P00055	Subassembly	1
+P00057	P00026	Subassembly	0.01
+P00062	P00373	Purchased Inspection	2
+P00062	P00374	Purchased Inspection	1
+P00062	P00375	Purchased Inspection	1
+P00062	P00376	Purchased Inspection	1
+P00062	P00377	Purchased Inspection	1
+P00071	P00378	Purchased Inspection	1
+P00071	P00379	Purchased Inspection	0.01
+P00380	P00077	Subassembly	1
+P00081	P00381	Subassembly	1
+P00083	P00382	Subassembly	0.04
+P00087	P00383	Subassembly	1
+P00093	P00384	Subassembly	6
+P00093	P00385	Subassembly	1
+P00091	P00352	Phantom Item	1
+P00386	P00387	Subassembly	1
+P00102	P00388	Purchased Inspection	1
+P00102	P00375	Purchased Inspection	4
+P00102	P00185	Purchased Inspection	9
+P00102	P00389	Purchased Inspection	1
+P00102	P00390	Purchased Inspection	8
+P00391	P00392	Subassembly	1
+P00109	P00393	Subassembly	1
+P00111	P00098	Subassembly	1
+P00113	P00394	Subassembly	1
+P00115	P00395	Subassembly	1
+P00115	P00026	Subassembly	1
+P00396	P00397	Subassembly	0
+P00123	P00398	Subassembly	1
+P00123	P00399	Subassembly	1
+P00123	P00400	Subassembly	2
+P00125	P00150	Phantom Item	0.01
+P00125	P00401	Phantom Item	0
+P00125	P00402	Phantom Item	1
+P00403	P00404	Subassembly	1
+P00405	P00403	Subassembly	1
+P00131	P00406	Subassembly	1
+P00133	P00407	Phantom Item	0.2
+P00133	P00408	Phantom Item	1
+P00133	P00409	Phantom Item	1
+P00141	P00026	Subassembly	1
+P00143	P00032	Finished Good - Serialized Buy	1
+P00145	P00149	Finished Good - Serialized Buy	1
+P00145	P00152	Finished Good - Serialized Buy	1
+P00149	P00410	Phantom Item	1
+P00148	P00411	Subassembly	0.2
+P00162	P00150	Phantom Item	0.01
+P00162	P00412	Phantom Item	1
+P00413	P00133	Subassembly	1
+P00414	P00415	Subassembly	1
+P00416	P00417	Purchased Inspection	1
+P00183	P00418	Purchased Inspection	1
+P00183	P00419	Purchased Inspection	1
+P00183	P00228	Purchased Inspection	3
+P00183	P00420	Purchased Inspection	1
+P00183	P00421	Purchased Inspection	1
+P00183	P00107	Purchased Inspection	12
+P00183	P00422	Purchased Inspection	1
+P00183	P00244	Purchased Inspection	1
+P00183	P00423	Purchased Inspection	1
+P00183	P00424	Purchased Inspection	2
+P00183	P00425	Purchased Inspection	1
+P00183	P00426	Purchased Inspection	5
+P00183	P00427	Purchased Inspection	39
+P00183	P00428	Purchased Inspection	2
+P00183	P00429	Purchased Inspection	19
+P00183	P00430	Purchased Inspection	1
+P00431	P00432	Purchased Inspection	1
+P00202	P00433	Subassembly	4
+P00202	P00434	Subassembly	0.02
+P00202	P00367	Subassembly	0
+P00435	P00436	Phantom Item	1
+P00206	P00437	Finished Good - Serialized Buy	1
+P00438	P00439	Subassembly	1
+P00170	P00438	Subassembly	1
+P00440	P00133	Subassembly	1
+P00439	P00134	Subassembly	0.01
+P00439	P00415	Subassembly	1
+P00439	P00441	Subassembly	1
+P00201	P00442	Subassembly	1
+P00201	P00443	Subassembly	1
+P00209	P00444	Purchased Inspection	30
+P00209	P00445	Purchased Inspection	2
+P00209	P00446	Purchased Inspection	4
+P00209	P00447	Purchased Inspection	2
+P00209	P00448	Purchased Inspection	15
+P00209	P00449	Purchased Inspection	2
+P00209	P00450	Purchased Inspection	3
+P00209	P00451	Purchased Inspection	1
+P00209	P00452	Purchased Inspection	2
+P00209	P00453	Purchased Inspection	2
+P00209	P00454	Purchased Inspection	2
+P00209	P00455	Purchased Inspection	4
+P00209	P00456	Purchased Inspection	1
+P00209	P00457	Purchased Inspection	4
+P00209	P00458	Purchased Inspection	6
+P00209	P00459	Purchased Inspection	1
+P00209	P00460	Purchased Inspection	2
+P00209	P00461	Purchased Inspection	2
+P00209	P00462	Purchased Inspection	4
+P00209	P00463	Purchased Inspection	1
+P00209	P00464	Purchased Inspection	8
+P00209	P00465	Purchased Inspection	28
+P00209	P00418	Purchased Inspection	4
+P00209	P00466	Purchased Inspection	5
+P00209	P00467	Purchased Inspection	37
+P00209	P00468	Purchased Inspection	1
+P00209	P00469	Purchased Inspection	6
+P00209	P00470	Purchased Inspection	25
+P00209	P00471	Purchased Inspection	5
+P00209	P00472	Purchased Inspection	4
+P00209	P00473	Purchased Inspection	3
+P00209	P00474	Purchased Inspection	9
+P00209	P00475	Purchased Inspection	1
+P00209	P00476	Purchased Inspection	4
+P00209	P00477	Purchased Inspection	1
+P00209	P00478	Purchased Inspection	1
+P00209	P00479	Purchased Inspection	1
+P00209	P00480	Purchased Inspection	28
+P00209	P00481	Purchased Inspection	3
+P00209	P00482	Purchased Inspection	2
+P00209	P00483	Purchased Inspection	2
+P00209	P00484	Purchased Inspection	4
+P00209	P00485	Purchased Inspection	4
+P00209	P00486	Purchased Inspection	1
+P00209	P00487	Purchased Inspection	4
+P00209	P00488	Purchased Inspection	2
+P00209	P00489	Purchased Inspection	1
+P00209	P00490	Purchased Inspection	2
+P00209	P00491	Purchased Inspection	15
+P00209	P00492	Purchased Inspection	3
+P00209	P00493	Purchased Inspection	2
+P00209	P00494	Purchased Inspection	1
+P00209	P00495	Purchased Inspection	2
+P00261	P00276	Subassembly	3
+P00261	P00496	Subassembly	1
+P00261	P00497	Subassembly	1
+P00261	P00498	Subassembly	1
+P00261	P00499	Subassembly	9
+P00261	P00290	Subassembly	2
+P00261	P00500	Subassembly	2
+P00261	P00501	Subassembly	0
+P00273	P00040	Subassembly	51
+P00273	P00264	Subassembly	4
+P00273	P00496	Subassembly	1
+P00273	P00502	Subassembly	1
+P00273	P00268	Subassembly	4
+P00273	P00503	Subassembly	1
+P00273	P00269	Subassembly	3
+P00273	P00504	Subassembly	1
+P00273	P00505	Subassembly	2
+P00273	P00290	Subassembly	2
+P00273	P00500	Subassembly	2
+P00273	P00298	Subassembly	1
+P00273	P00322	Subassembly	1
+P00280	P00277	Subassembly	4
+P00280	P00200	Subassembly	1
+P00280	P00306	Subassembly	40
+P00280	P00016	Subassembly	2
+P00285	P00506	Subassembly	20
+P00285	P00507	Subassembly	8
+P00285	P00306	Subassembly	40
+P00006	P00287	Subassembly	1
+P00006	P00508	Subassembly	1
+P00006	P00509	Subassembly	7
+P00003	P00310	Finished Good - Serialized Buy	1
+P00002	P00510	Finished Good - Serialized Buy	1
+P00010	P00511	Finished Good - Serialized Buy	1
+P00001	P00512	Finished Good - Serialized Buy	2
+P00293	P00299	Subassembly	3
+P00293	P00513	Subassembly	2
+P00293	P00305	Subassembly	1
+P00293	P00514	Subassembly	1
+P00298	P00031	Subassembly	1
+P00298	P00305	Subassembly	1
+P00298	P00515	Subassembly	1
+P00300	P00031	Subassembly	1
+P00300	P00040	Subassembly	46
+P00300	P00516	Subassembly	1
+P00300	P00171	Subassembly	1
+P00304	P00517	Subassembly	2
+P00308	P00185	Purchased Inspection	2
+P00308	P00187	Purchased Inspection	1
+P00310	P00518	Phantom Item	1
+P00312	P00519	Phantom Item	1
+P00520	P00521	Subassembly	1
+P00207	P00507	Phantom Item	2
+P00207	P00522	Phantom Item	0.4
+P00523	P00524	null	1
+P00292	P00525	Subassembly	1
+P00526	P00527	Finished Good - Serialized Buy	1
+P00526	P00528	Finished Good - Serialized Buy	1
+P00526	P00529	Finished Good - Serialized Buy	1
+P00008	P00521	Subassembly	1
+P00315	P00511	Phantom Item	2
+P00315	P00530	Phantom Item	8
+P00315	P00531	Phantom Item	8
+P00321	P00532	Phantom Item	1
+P00321	P00291	Phantom Item	1
+P00533	P00534	Subassembly	1
+P00535	P00536	Subassembly	1
+P00534	P00327	Subassembly	0
+P00329	P00150	Subassembly	0.01
+P00363	P00537	Phantom Item	1
+P00538	P00539	Subassembly	0
+P00334	P00540	Subassembly	1
+P00541	P00542	Phantom Item	1
+P00014	P00543	Subassembly	1
+P00014	P00544	Subassembly	0
+P00014	P00545	Subassembly	1
+P00019	P00071	Subassembly	1
+P00019	P00546	Subassembly	1
+P00019	P00547	Subassembly	1
+P00019	P00548	Subassembly	1
+P00019	P00549	Subassembly	1
+P00021	P00365	Subassembly	0.01
+P00023	P00026	Subassembly	0.01
+P00342	P00024	Subassembly	1
+P00336	P00027	Subassembly	1
+P00029	P00367	Subassembly	0
+P00031	P00550	Finished Good - Serialized Buy	1
+P00551	P00552	Phantom Item	1
+P00033	P00553	Subassembly	1
+P00554	P00555	Subassembly	1
+P00556	P00557	Subassembly	0
+P00036	P00556	Subassembly	1
+P00036	P00558	Subassembly	0.01
+P00558	P00088	Subassembly	1
+P00276	P00559	Finished Good - Serialized Buy	1
+P00415	P00386	Subassembly	0
+P00496	P00355	Subassembly	6
+P00560	P00040	Subassembly	2
+P00354	P00040	Subassembly	2
+P00502	P00357	Subassembly	2
+P00502	P00040	Subassembly	2
+P00039	P00357	Subassembly	2
+P00358	P00355	Subassembly	9.5
+P00561	P00345	Subassembly	0
+P00364	P00022	Subassembly	0
+P00043	P00132	Purchased Inspection	0
+P00562	P00561	Subassembly	1
+P00563	P00564	Subassembly	0.25
+P00362	P00334	Subassembly	1
+P00362	P00565	Subassembly	0
+P00049	P00566	Finished Good - Serialized Buy	1
+P00049	P00567	Finished Good - Serialized Buy	1
+P00049	P00568	Finished Good - Serialized Buy	0.03
+P00051	P00569	Finished Good - Serialized Buy	1
+P00051	P00081	Finished Good - Serialized Buy	1
+P00570	P00571	Finished Good - Serialized Buy	1
+P00053	P00572	Finished Good - Serialized Buy	0.04
+P00055	P00573	Subassembly	1
+P00574	P00345	Subassembly	0.01
+P00575	P00574	Subassembly	1
+P00059	P00576	Purchased No Inspection	2
+P00062	P00577	Purchased Inspection	16
+P00062	P00578	Purchased Inspection	2
+P00062	P00579	Purchased Inspection	2
+P00062	P00580	Purchased Inspection	1
+P00077	P00581	Subassembly	0.01
+P00081	P00582	Subassembly	1
+P00050	P00047	Subassembly	1
+P00083	P00583	Subassembly	1
+P00085	P00584	Subassembly	0.05
+P00085	P00585	Subassembly	0.05
+P00085	P00537	Subassembly	2
+P00586	P00587	Subassembly	3
+P00093	P00588	Subassembly	3
+P00093	P00589	Subassembly	1
+P00096	P00590	Subassembly	1
+P00102	P00591	Purchased Inspection	1
+P00102	P00592	Purchased Inspection	2
+P00102	P00223	Purchased Inspection	1
+P00102	P00593	Purchased Inspection	6
+P00102	P00594	Purchased Inspection	1
+P00102	P00595	Purchased Inspection	2
+P00102	P00245	Purchased Inspection	3
+P00102	P00596	Purchased Inspection	1
+P00391	P00597	Subassembly	1
+P00111	P00598	Subassembly	1
+P00398	P00599	Subassembly	1
+P00115	P00600	Subassembly	1
+P00396	P00601	Subassembly	0
+P00396	P00602	Subassembly	1
+P00396	P00603	Subassembly	6
+P00123	P00604	Subassembly	4
+P00123	P00605	Subassembly	1
+P00123	P00141	Subassembly	1
+P00123	P00606	Subassembly	2
+P00123	P00607	Subassembly	1
+P00125	P00164	Phantom Item	1
+P00128	P00037	Subassembly	1
+P00399	P00142	Subassembly	1
+P00399	P00026	Subassembly	1
+P00608	P00609	Subassembly	1
+P00131	P00367	Subassembly	0
+P00133	P00610	Phantom Item	1
+P00138	P00611	Subassembly	8
+P00138	P00612	Subassembly	2
+P00138	P00613	Subassembly	0.25
+P00147	P00614	Finished Good - Serialized Buy	1
+P00614	P00150	Phantom Item	0.02
+P00614	P00350	Phantom Item	1
+P00152	P00383	Subassembly	1
+P00146	P00615	Subassembly	1
+P00160	P00616	Subassembly	0.01
+P00162	P00401	Phantom Item	0
+P00162	P00617	Phantom Item	1
+P00162	P00618	Phantom Item	1
+P00174	P00323	Finished Good - Serialized Buy	1
+P00296	P00619	Finished Good - Serialized Buy	1
+P00129	P00133	Subassembly	1
+P00101	P00408	Subassembly	0.03
+P00101	P00610	Subassembly	0.03
+P00414	P00610	Subassembly	0.03
+P00414	P00441	Subassembly	1
+P00179	P00620	Subassembly	1
+P00621	P00541	Finished Good - Serialized Buy	1
+P00621	P00347	Finished Good - Serialized Buy	1
+P00183	P00375	Purchased Inspection	4
+P00183	P00622	Purchased Inspection	2
+P00183	P00623	Purchased Inspection	4
+P00183	P00624	Purchased Inspection	5
+P00183	P00625	Purchased Inspection	4
+P00183	P00626	Purchased Inspection	163
+P00183	P00627	Purchased Inspection	1
+P00183	P00628	Purchased Inspection	1
+P00183	P00629	Purchased Inspection	1
+P00183	P00630	Purchased Inspection	1
+P00183	P00631	Purchased Inspection	1
+P00183	P00632	Purchased Inspection	3
+P00431	P00633	Purchased Inspection	1
+P00202	P00634	Subassembly	10
+P00202	P00635	Subassembly	1
+P00202	P00636	Subassembly	6
+P00208	P00438	Subassembly	1
+P00169	P00438	Subassembly	1
+P00209	P00637	Purchased Inspection	28
+P00209	P00638	Purchased Inspection	273
+P00209	P00639	Purchased Inspection	4
+P00209	P00640	Purchased Inspection	6
+P00209	P00592	Purchased Inspection	168
+P00209	P00641	Purchased Inspection	1
+P00209	P00642	Purchased Inspection	5
+P00209	P00643	Purchased Inspection	1
+P00209	P00644	Purchased Inspection	102
+P00209	P00645	Purchased Inspection	1
+P00209	P00646	Purchased Inspection	1
+P00209	P00647	Purchased Inspection	8
+P00209	P00648	Purchased Inspection	2
+P00209	P00649	Purchased Inspection	1
+P00209	P00650	Purchased Inspection	8
+P00209	P00651	Purchased Inspection	5
+P00209	P00652	Purchased Inspection	2
+P00209	P00653	Purchased Inspection	2
+P00209	P00654	Purchased Inspection	1
+P00209	P00655	Purchased Inspection	8
+P00209	P00656	Purchased Inspection	1
+P00209	P00657	Purchased Inspection	12
+P00209	P00658	Purchased Inspection	2
+P00209	P00659	Purchased Inspection	11
+P00209	P00660	Purchased Inspection	8
+P00209	P00661	Purchased Inspection	7
+P00209	P00662	Purchased Inspection	2
+P00209	P00663	Purchased Inspection	1
+P00209	P00664	Purchased Inspection	1
+P00209	P00665	Purchased Inspection	8
+P00209	P00666	Purchased Inspection	29
+P00209	P00667	Purchased Inspection	12
+P00209	P00184	Purchased Inspection	1
+P00209	P00668	Purchased Inspection	4
+P00209	P00669	Purchased Inspection	2
+P00209	P00670	Purchased Inspection	2
+P00209	P00671	Purchased Inspection	2
+P00209	P00672	Purchased Inspection	3
+P00209	P00673	Purchased Inspection	15
+P00209	P00674	Purchased Inspection	1
+P00209	P00675	Purchased Inspection	1
+P00209	P00676	Purchased Inspection	1
+P00209	P00677	Purchased Inspection	6
+P00209	P00185	Purchased Inspection	597
+P00209	P00626	Purchased Inspection	53
+P00209	P00678	Purchased Inspection	4
+P00209	P00679	Purchased Inspection	1
+P00209	P00680	Purchased Inspection	4
+P00209	P00681	Purchased Inspection	1
+P00209	P00682	Purchased Inspection	1
+P00209	P00683	Purchased Inspection	12
+P00209	P00684	Purchased Inspection	1
+P00209	P00187	Purchased Inspection	1
+P00209	P00685	Purchased Inspection	1
+P00209	P00686	Purchased Inspection	1
+P00209	P00687	Purchased Inspection	1
+P00209	P00688	Purchased Inspection	1
+P00209	P00689	Purchased Inspection	1
+P00209	P00690	Purchased Inspection	1
+P00209	P00691	Purchased Inspection	4
+P00209	P00692	Purchased Inspection	1
+P00261	P00040	Subassembly	51
+P00261	P00275	Subassembly	10
+P00261	P00504	Subassembly	1
+P00261	P00693	Subassembly	1
+P00261	P00694	Subassembly	1
+P00261	P00695	Subassembly	1
+P00261	P00696	Subassembly	1
+P00273	P00354	Subassembly	1
+P00273	P00360	Subassembly	2
+P00273	P00697	Subassembly	1
+P00273	P00570	Subassembly	1
+P00273	P00267	Subassembly	3
+P00273	P00145	Subassembly	17
+P00273	P00270	Subassembly	2
+P00273	P00693	Subassembly	1
+P00273	P00698	Subassembly	7
+P00273	P00699	Subassembly	11
+P00273	P00695	Subassembly	1
+P00273	P00700	Subassembly	3
+P00273	P00501	Subassembly	0
+P00280	P00040	Subassembly	10
+P00280	P00051	Subassembly	1
+P00280	P00269	Subassembly	6
+P00285	P00701	Subassembly	4
+P00285	P00275	Subassembly	2
+P00285	P00283	Subassembly	1
+P00285	P00356	Subassembly	2
+P00006	P00007	Subassembly	8
+P00006	P00280	Subassembly	1
+P00006	P00702	Subassembly	1
+P00003	P00703	Finished Good - Serialized Buy	2
+P00003	P00321	Finished Good - Serialized Buy	1
+P00001	P00511	Finished Good - Serialized Buy	2
+P00001	P00322	Finished Good - Serialized Buy	2
+P00004	P00704	Finished Good - Serialized Buy	2
+P00293	P00705	Subassembly	1
+P00293	P00706	Subassembly	8
+P00293	P00303	Subassembly	0.01
+P00298	P00281	Subassembly	2.5
+P00298	P00513	Subassembly	2
+P00298	P00707	Subassembly	1
+P00298	P00282	Subassembly	1
+P00298	P00307	Subassembly	1
+P00300	P00143	Subassembly	1
+P00300	P00296	Subassembly	1
+P00300	P00282	Subassembly	1
+P00304	P00031	Subassembly	1
+P00304	P00040	Subassembly	46
+P00304	P00301	Subassembly	2
+P00304	P00059	Subassembly	1
+P00304	P00297	Subassembly	1
+P00310	P00708	Phantom Item	1
+P00207	P00709	Phantom Item	6
+P00207	P00710	Phantom Item	1
+P00207	P00711	Phantom Item	1
+P00207	P00712	Phantom Item	2
+P00523	P00713	null	1
+P00523	P00714	null	1
+P00526	P00436	Finished Good - Serialized Buy	1
+P00008	P00289	Subassembly	2
+P00008	P00009	Subassembly	1
+P00315	P00715	Phantom Item	2
+P00315	P00716	Phantom Item	1
+P00696	P00128	Finished Good - Serialized Buy	1
+P00717	P00325	Subassembly	0
+P00718	P00157	Subassembly	1
+P00719	P00333	Subassembly	0
+P00326	P00720	Phantom Item	1
+P00326	P00721	Phantom Item	0.13
+P00722	P00723	Purchased Inspection	1
+P00017	P00060	Subassembly	2
+P00019	P00026	Subassembly	0.03
+P00021	P00044	Subassembly	0
+P00724	P00019	Subassembly	1
+P00724	P00564	Subassembly	0.3
+P00724	P00725	Subassembly	1
+P00336	P00345	Subassembly	0.01
+P00726	P00724	Subassembly	1
+P00033	P00089	Subassembly	1.5
+P00556	P00727	Subassembly	0
+P00558	P00409	Subassembly	1
+P00281	P00728	Subassembly	2
+P00560	P00357	Subassembly	2
+P00560	P00355	Subassembly	4.7
+P00358	P00040	Subassembly	2
+P00561	P00043	Subassembly	1
+P00360	P00729	Finished Good - Serialized Buy	1
+P00364	P00730	Subassembly	1
+P00045	P00026	Subassembly	0
+P00049	P00369	Finished Good - Serialized Buy	0
+P00051	P00566	Finished Good - Serialized Buy	1
+P00051	P00567	Finished Good - Serialized Buy	1
+P00051	P00731	Finished Good - Serialized Buy	1
+P00051	P00568	Finished Good - Serialized Buy	0.03
+P00052	P00568	Subassembly	0
+P00570	P00732	Finished Good - Serialized Buy	1
+P00570	P00733	Finished Good - Serialized Buy	1
+P00570	P00093	Finished Good - Serialized Buy	1
+P00057	P00563	Subassembly	1
+P00059	P00173	Purchased No Inspection	1
+P00054	P00364	Subassembly	1
+P00062	P00638	Purchased Inspection	3
+P00062	P00222	Purchased Inspection	2
+P00062	P00734	Purchased Inspection	1
+P00062	P00735	Purchased Inspection	1
+P00062	P00736	Purchased Inspection	1
+P00062	P00737	Purchased Inspection	1
+P00071	P00738	Purchased Inspection	1
+P00739	P00740	Subassembly	1
+P00083	P00741	Subassembly	1
+P00085	P00742	Subassembly	0.09
+P00090	P00347	Purchased No Inspection	1
+P00586	P00102	Subassembly	1
+P00093	P00743	Subassembly	1
+P00093	P00586	Subassembly	1
+P00744	P00097	Subassembly	1
+P00091	P00745	Phantom Item	1
+P00178	P00414	Subassembly	1
+P00102	P00746	Purchased Inspection	4
+P00102	P00747	Purchased Inspection	4
+P00102	P00748	Purchased Inspection	1
+P00102	P00749	Purchased Inspection	1
+P00102	P00750	Purchased Inspection	1
+P00102	P00751	Purchased Inspection	2
+P00102	P00752	Purchased Inspection	1
+P00113	P00753	Subassembly	0.01
+P00115	P00754	Subassembly	1
+P00115	P00755	Subassembly	1
+P00115	P00113	Subassembly	1
+P00115	P00058	Subassembly	0
+P00396	P00756	Subassembly	0.08
+P00396	P00757	Subassembly	0.2
+P00396	P00392	Subassembly	1
+P00123	P00757	Subassembly	2
+P00123	P00753	Subassembly	0
+P00125	P00758	Phantom Item	1
+P00128	P00125	Subassembly	1
+P00133	P00759	Phantom Item	0.8
+P00135	P00760	Subassembly	1
+P00136	P00185	Subassembly	4
+P00138	P00761	Subassembly	1
+P00141	P00762	Subassembly	1
+P00143	P00533	Finished Good - Serialized Buy	1
+P00614	P00763	Phantom Item	1
+P00614	P00764	Phantom Item	0.01
+P00152	P00411	Subassembly	0.2
+P00160	P00339	Subassembly	0.01
+P00162	P00765	Phantom Item	1
+P00162	P00766	Phantom Item	1
+P00168	P00440	Subassembly	0.25
+P00296	P00767	Finished Good - Serialized Buy	1
+P00296	P00144	Finished Good - Serialized Buy	1
+P00296	P00173	Finished Good - Serialized Buy	1
+P00101	P00415	Subassembly	1
+P00101	P00768	Subassembly	1
+P00101	P00441	Subassembly	1
+P00101	P00769	Subassembly	1
+P00414	P00769	Subassembly	1
+P00770	P00038	Subassembly	1
+P00621	P00032	Finished Good - Serialized Buy	1
+P00621	P00771	Finished Good - Serialized Buy	1
+P00772	P00773	Subassembly	1
+P00183	P00226	Purchased Inspection	2
+P00183	P00470	Purchased Inspection	12
+P00183	P00774	Purchased Inspection	3
+P00183	P00775	Purchased Inspection	2
+P00183	P00776	Purchased Inspection	1
+P00183	P00777	Purchased Inspection	1
+P00183	P00778	Purchased Inspection	1
+P00183	P00779	Purchased Inspection	1
+P00183	P00780	Purchased Inspection	1
+P00183	P00781	Purchased Inspection	1
+P00183	P00782	Purchased Inspection	8
+P00183	P00783	Purchased Inspection	1
+P00183	P00784	Purchased Inspection	2
+P00183	P00785	Purchased Inspection	1
+P00183	P00252	Purchased Inspection	31
+P00183	P00786	Purchased Inspection	2
+P00183	P00787	Purchased Inspection	2
+P00183	P00788	Purchased Inspection	2
+P00183	P00789	Purchased Inspection	1
+P00183	P00790	Purchased Inspection	1
+P00183	P00791	Purchased Inspection	1
+P00183	P00792	Purchased Inspection	1
+P00183	P00793	Purchased Inspection	30
+P00183	P00794	Purchased Inspection	24
+P00183	P00795	Purchased Inspection	2
+P00183	P00796	Purchased Inspection	22
+P00183	P00797	Purchased Inspection	2
+P00183	P00798	Purchased Inspection	1
+P00183	P00799	Purchased Inspection	1
+P00183	P00800	Purchased Inspection	9
+P00202	P00058	Subassembly	0
+P00439	P00610	Subassembly	0.03
+P00201	P00801	Subassembly	1
+P00209	P00802	Purchased Inspection	4
+P00209	P00803	Purchased Inspection	63
+P00209	P00804	Purchased Inspection	25
+P00209	P00805	Purchased Inspection	1
+P00209	P00806	Purchased Inspection	3
+P00209	P00373	Purchased Inspection	243
+P00209	P00807	Purchased Inspection	6
+P00209	P00808	Purchased Inspection	3
+P00209	P00809	Purchased Inspection	6
+P00209	P00810	Purchased Inspection	1
+P00209	P00811	Purchased Inspection	2
+P00209	P00812	Purchased Inspection	2
+P00209	P00813	Purchased Inspection	7
+P00209	P00814	Purchased Inspection	2
+P00209	P00774	Purchased Inspection	1
+P00209	P00815	Purchased Inspection	3
+P00209	P00816	Purchased Inspection	1
+P00209	P00817	Purchased Inspection	10
+P00209	P00818	Purchased Inspection	6
+P00209	P00622	Purchased Inspection	3
+P00209	P00819	Purchased Inspection	4
+P00209	P00820	Purchased Inspection	1
+P00209	P00821	Purchased Inspection	3
+P00209	P00623	Purchased Inspection	4
+P00209	P00822	Purchased Inspection	10
+P00209	P00823	Purchased Inspection	2
+P00209	P00824	Purchased Inspection	2
+P00209	P00825	Purchased Inspection	13
+P00209	P00624	Purchased Inspection	6
+P00209	P00826	Purchased Inspection	2
+P00209	P00827	Purchased Inspection	1
+P00209	P00828	Purchased Inspection	2
+P00209	P00829	Purchased Inspection	1
+P00209	P00830	Purchased Inspection	2
+P00209	P00831	Purchased Inspection	1
+P00209	P00832	Purchased Inspection	1
+P00209	P00833	Purchased Inspection	5
+P00209	P00834	Purchased Inspection	1
+P00209	P00835	Purchased Inspection	1
+P00209	P00422	Purchased Inspection	11
+P00209	P00836	Purchased Inspection	9
+P00209	P00837	Purchased Inspection	10
+P00209	P00838	Purchased Inspection	17
+P00209	P00839	Purchased Inspection	2
+P00209	P00840	Purchased Inspection	2
+P00209	P00432	Purchased Inspection	1
+P00209	P00841	Purchased Inspection	4
+P00209	P00842	Purchased Inspection	6
+P00261	P00274	Subassembly	0.3
+P00261	P00560	Subassembly	1
+P00261	P00145	Subassembly	17
+P00261	P00505	Subassembly	2
+P00261	P00322	Subassembly	1
+P00273	P00262	Subassembly	24
+P00273	P00560	Subassembly	1
+P00273	P00039	Subassembly	1
+P00273	P00498	Subassembly	1
+P00273	P00843	Subassembly	1
+P00273	P00696	Subassembly	1
+P00280	P00506	Subassembly	20
+P00280	P00844	Subassembly	1
+P00280	P00356	Subassembly	2
+P00280	P00845	Subassembly	2
+P00285	P00846	Subassembly	8
+P00285	P00051	Subassembly	1
+P00285	P00053	Subassembly	2
+P00285	P00847	Subassembly	1
+P00285	P00269	Subassembly	6
+P00285	P00282	Subassembly	1
+P00285	P00844	Subassembly	1
+P00285	P00308	Subassembly	1
+P00285	P00016	Subassembly	2
+P00006	P00848	Subassembly	3
+P00006	P00290	Subassembly	37
+P00006	P00849	Subassembly	4
+P00006	P00850	Subassembly	8
+P00005	P00851	Subassembly	2
+P00005	P00852	Subassembly	2
+P00005	P00285	Subassembly	1
+P00010	P00532	Finished Good - Serialized Buy	2
+P00010	P00512	Finished Good - Serialized Buy	2
+P00010	P00520	Finished Good - Serialized Buy	2
+P00004	P00853	Finished Good - Serialized Buy	1
+P00004	P00854	Finished Good - Serialized Buy	1
+P00293	P00040	Subassembly	43
+P00293	P00281	Subassembly	2.5
+P00293	P00855	Subassembly	2
+P00293	P00856	Subassembly	1
+P00298	P00857	Subassembly	1
+P00298	P00296	Subassembly	1
+P00300	P00281	Subassembly	2.5
+P00300	P00299	Subassembly	3
+P00300	P00517	Subassembly	2
+P00300	P00297	Subassembly	1
+P00300	P00306	Subassembly	5
+P00300	P00706	Subassembly	8
+P00300	P00307	Subassembly	1
+P00304	P00294	Subassembly	1
+P00304	P00506	Subassembly	1
+P00304	P00513	Subassembly	1
+P00304	P00707	Subassembly	1
+P00304	P00857	Subassembly	1
+P00304	P00856	Subassembly	1
+P00304	P00143	Subassembly	1
+P00304	P00296	Subassembly	1
+P00304	P00302	Subassembly	1
+P00304	P00706	Subassembly	8
+P00858	P00147	Subassembly	1
+P00520	P00207	Subassembly	1
+P00207	P00859	Phantom Item	3
+P00207	P00860	Phantom Item	2
+P00207	P00861	Phantom Item	8
+P00523	P00862	null	1
+P00523	P00863	null	1
+P00526	P00322	Finished Good - Serialized Buy	2
+P00315	P00864	Phantom Item	2
+P00315	P00322	Phantom Item	2
+P00321	P00319	Phantom Item	1
+P00619	P00865	Subassembly	1
+P00092	P00866	Subassembly	1
+P00867	P00326	Subassembly	1
+P00700	P00168	Finished Good - Serialized Buy	1
+P00718	P00615	Subassembly	1
+P00718	P00868	Subassembly	0.17
+P00326	P00869	Phantom Item	0.2
+P00014	P00044	Subassembly	0
+P00870	P00871	Purchased Inspection	50
+P00722	P00872	Purchased Inspection	1
+P00025	P00873	Subassembly	1
+P00027	P00028	Subassembly	1
+P00336	P00874	Subassembly	1
+P00726	P00875	Subassembly	1
+P00029	P00366	Subassembly	1
+P00033	P00156	Subassembly	1
+P00033	P00876	Subassembly	0.8
+P00033	P00154	Subassembly	1
+P00558	P00383	Subassembly	1
+P00351	P00033	Finished Good - Serialized Buy	1
+P00281	P00026	Subassembly	0
+P00173	P00745	Phantom Item	1
+P00076	P00877	Subassembly	1
+P00266	P00355	Subassembly	4.2
+P00043	P00878	Purchased Inspection	1
+P00562	P00879	Subassembly	1
+P00562	P00026	Subassembly	0
+P00563	P00880	Subassembly	1
+P00563	P00881	Subassembly	1
+P00362	P00882	Subassembly	1
+P00047	P00581	Subassembly	1
+P00047	P00380	Subassembly	1
+P00049	P00401	Finished Good - Serialized Buy	0.01
+P00049	P00883	Finished Good - Serialized Buy	0.05
+P00051	P00368	Finished Good - Serialized Buy	0
+P00052	P00884	Subassembly	1
+P00052	P00876	Subassembly	0.6
+P00570	P00885	Finished Good - Serialized Buy	2
+P00055	P00026	Subassembly	0.01
+P00575	P00058	Subassembly	0
+P00062	P00666	Purchased Inspection	1
+P00062	P00886	Purchased Inspection	4
+P00071	P00887	Purchased Inspection	1
+P00071	P00075	Purchased Inspection	0.03
+P00080	P00739	Subassembly	0
+P00077	P00134	Subassembly	0.02
+P00085	P00442	Subassembly	0.08
+P00085	P00888	Subassembly	1
+P00085	P00889	Subassembly	1
+P00087	P00876	Subassembly	1.27
+P00090	P00032	Purchased No Inspection	1
+P00586	P00847	Subassembly	1
+P00586	P00890	Subassembly	1
+P00093	P00891	Subassembly	1
+P00093	P00062	Subassembly	1
+P00093	P00892	Subassembly	1
+P00091	P00893	Phantom Item	2
+P00102	P00373	Purchased Inspection	3
+P00102	P00222	Purchased Inspection	4
+P00102	P00894	Purchased Inspection	1
+P00102	P00895	Purchased Inspection	1
+P00102	P00896	Purchased Inspection	3
+P00102	P00897	Purchased Inspection	1
+P00102	P00898	Purchased Inspection	1
+P00102	P00899	Purchased Inspection	1
+P00391	P00900	Subassembly	2
+P00391	P00901	Subassembly	0.08
+P00111	P00902	Subassembly	1
+P00111	P00109	Subassembly	1
+P00398	P00026	Subassembly	0
+P00115	P00903	Subassembly	1
+P00115	P00904	Subassembly	1
+P00396	P00187	Subassembly	0
+P00396	P00115	Subassembly	1
+P00123	P00396	Subassembly	1
+P00123	P00905	Subassembly	1
+P00761	P00123	Subassembly	1
+P00125	P00163	Phantom Item	4
+P00125	P00906	Phantom Item	1
+P00125	P00907	Phantom Item	1
+P00125	P00908	Phantom Item	1
+P00125	P00909	Phantom Item	1
+P00125	P00910	Phantom Item	2
+P00125	P00167	Phantom Item	1
+P00128	P00177	Subassembly	0.25
+P00608	P00131	Subassembly	1
+P00911	P00912	Subassembly	1
+P00138	P00022	Subassembly	0
+P00138	P00913	Subassembly	2
+P00138	P00391	Subassembly	1
+P00138	P00914	Subassembly	1
+P00915	P00916	Subassembly	1
+P00143	P00173	Finished Good - Serialized Buy	1
+P00148	P00153	Subassembly	0.22
+P00146	P00868	Subassembly	0.25
+P00162	P00917	Phantom Item	1
+P00162	P00918	Phantom Item	1
+P00162	P00919	Phantom Item	2
+P00168	P00208	Subassembly	0.25
+P00171	P00174	Finished Good - Serialized Buy	1
+P00174	P00032	Finished Good - Serialized Buy	1
+P00920	P00133	Subassembly	1
+P00177	P00133	Subassembly	1
+P00921	P00178	Subassembly	1
+P00921	P00133	Subassembly	1
+P00101	P00922	Subassembly	1
+P00414	P00134	Subassembly	0.01
+P00414	P00922	Subassembly	1
+P00181	P00923	Purchased Inspection	1
+P00416	P00187	Purchased Inspection	1
+P00165	P00924	Subassembly	1
+P00183	P00925	Purchased Inspection	6
+P00183	P00926	Purchased Inspection	2
+P00183	P00390	Purchased Inspection	1
+P00183	P00927	Purchased Inspection	1
+P00183	P00928	Purchased Inspection	2
+P00183	P00929	Purchased Inspection	1
+P00183	P00930	Purchased Inspection	2
+P00183	P00688	Purchased Inspection	1
+P00183	P00931	Purchased Inspection	1
+P00183	P00932	Purchased Inspection	1
+P00183	P00933	Purchased Inspection	2
+P00183	P00934	Purchased Inspection	1
+P00504	P00935	Purchased Inspection	1
+P00504	P00936	Purchased Inspection	1
+P00200	P00202	Finished Good - Serialized Buy	1
+P00431	P00187	Purchased Inspection	1
+P00431	P00937	Purchased Inspection	6
+P00431	P00938	Purchased Inspection	1
+P00202	P00939	Subassembly	7
+P00439	P00408	Subassembly	0.03
+P00439	P00769	Subassembly	1
+P00201	P00940	Subassembly	1
+P00201	P00941	Subassembly	1
+P00209	P00942	Purchased Inspection	83
+P00209	P00943	Purchased Inspection	1
+P00209	P00944	Purchased Inspection	6
+P00209	P00945	Purchased Inspection	5
+P00209	P00946	Purchased Inspection	2
+P00209	P00947	Purchased Inspection	1
+P00209	P00948	Purchased Inspection	1
+P00209	P00949	Purchased Inspection	1
+P00209	P00950	Purchased Inspection	13
+P00209	P00951	Purchased Inspection	3
+P00209	P00952	Purchased Inspection	1
+P00209	P00953	Purchased Inspection	2
+P00209	P00954	Purchased Inspection	24
+P00209	P00955	Purchased Inspection	35
+P00209	P00956	Purchased Inspection	1
+P00209	P00957	Purchased Inspection	8
+P00209	P00958	Purchased Inspection	8
+P00209	P00959	Purchased Inspection	1
+P00209	P00960	Purchased Inspection	4
+P00209	P00961	Purchased Inspection	6
+P00209	P00962	Purchased Inspection	1
+P00209	P00963	Purchased Inspection	2
+P00209	P00964	Purchased Inspection	3
+P00209	P00965	Purchased Inspection	1
+P00209	P00966	Purchased Inspection	2
+P00209	P00967	Purchased Inspection	2
+P00209	P00968	Purchased Inspection	8
+P00209	P00969	Purchased Inspection	1
+P00209	P00970	Purchased Inspection	1
+P00209	P00784	Purchased Inspection	29
+P00209	P00752	Purchased Inspection	3
+P00209	P00096	Purchased Inspection	1
+P00209	P00971	Purchased Inspection	50
+P00209	P00972	Purchased Inspection	3
+P00209	P00973	Purchased Inspection	1
+P00209	P00974	Purchased Inspection	1
+P00209	P00975	Purchased Inspection	4
+P00209	P00772	Purchased Inspection	1
+P00209	P00976	Purchased Inspection	1
+P00209	P00937	Purchased Inspection	40
+P00209	P00977	Purchased Inspection	2
+P00209	P00978	Purchased Inspection	1
+P00209	P00979	Purchased Inspection	2
+P00209	P00980	Purchased Inspection	1
+P00209	P00981	Purchased Inspection	1
+P00261	P00502	Subassembly	1
+P00261	P00359	Subassembly	1
+P00261	P00360	Subassembly	2
+P00261	P00570	Subassembly	1
+P00261	P00982	Subassembly	2
+P00261	P00278	Subassembly	4
+P00261	P00279	Subassembly	2
+P00261	P00843	Subassembly	1
+P00261	P00209	Subassembly	1
+P00273	P00263	Subassembly	2
+P00273	P00265	Subassembly	13
+P00273	P00266	Subassembly	1
+P00273	P00983	Subassembly	13
+P00273	P00497	Subassembly	1
+P00273	P00304	Subassembly	1
+P00273	P00303	Subassembly	0.01
+P00280	P00984	Subassembly	10
+P00280	P00985	Subassembly	1
+P00280	P00308	Subassembly	1
+P00285	P00986	Subassembly	2
+P00285	P00984	Subassembly	10
+P00285	P00277	Subassembly	4
+P00285	P00200	Subassembly	1
+P00285	P00273	Subassembly	1
+P00005	P00987	Subassembly	1
+P00005	P00702	Subassembly	1
+P00003	P00988	Finished Good - Serialized Buy	1
+P00002	P00989	Finished Good - Serialized Buy	1
+P00002	P00009	Finished Good - Serialized Buy	1
+P00010	P00291	Finished Good - Serialized Buy	1
+P00001	P00004	Finished Good - Serialized Buy	1
+P00001	P00315	Finished Good - Serialized Buy	1
+P00004	P00521	Finished Good - Serialized Buy	1
+P00293	P00857	Subassembly	1
+P00293	P00990	Subassembly	3
+P00298	P00301	Subassembly	1
+P00298	P00705	Subassembly	1
+P00298	P00295	Subassembly	2
+P00298	P00302	Subassembly	1
+P00298	P00706	Subassembly	8
+P00300	P00294	Subassembly	1
+P00300	P00305	Subassembly	1
+P00300	P00707	Subassembly	1
+P00304	P00171	Subassembly	1
+P00308	P00951	Purchased Inspection	8
+P00312	P00991	Phantom Item	1
+P00207	P00992	Phantom Item	2
+P00523	P00993	null	1
+P00292	P00994	Subassembly	1
+P00321	P00995	Phantom Item	1
+P00536	P00328	Subassembly	0
+P00324	P00996	Subassembly	0
+P00997	P00867	Subassembly	0
+P00613	P00998	Purchased Inspection	0.08
+P00154	P00087	Subassembly	0
+P00012	P00999	Subassembly	1
+P00017	P00870	Subassembly	5
+P00017	P00021	Subassembly	1
+P00019	P01000	Subassembly	1
+P00019	P01001	Subassembly	1
+P00019	P00058	Subassembly	0.03
+P00027	P00345	Subassembly	0.01
+P00767	P01002	Subassembly	1
+P00031	P01003	Finished Good - Serialized Buy	2
+P00031	P00576	Finished Good - Serialized Buy	1
+P00031	P00091	Finished Good - Serialized Buy	1
+P00349	P01004	Phantom Item	1
+P00351	P00331	Finished Good - Serialized Buy	1
+P00281	P01005	Subassembly	4.1
+P00276	P00085	Finished Good - Serialized Buy	1
+P00496	P00357	Subassembly	2
+P00354	P00357	Subassembly	2
+P00039	P00355	Subassembly	8.3
+P00561	P00045	Subassembly	1
+P00364	P01006	Subassembly	1
+P00563	P00026	Subassembly	0
+P00045	P01007	Subassembly	1
+P00047	P00078	Subassembly	1
+P00049	P01008	Finished Good - Serialized Buy	1
+P00049	P01009	Finished Good - Serialized Buy	1
+P00049	P00370	Finished Good - Serialized Buy	1
+P00049	P00569	Finished Good - Serialized Buy	1
+P00049	P01010	Finished Good - Serialized Buy	1
+P00051	P01009	Finished Good - Serialized Buy	1
+P00051	P00883	Finished Good - Serialized Buy	0.05
+P00051	P01010	Finished Good - Serialized Buy	1
+P00570	P01011	Finished Good - Serialized Buy	0.06
+P00570	P00372	Finished Good - Serialized Buy	0.05
+P00570	P00572	Finished Good - Serialized Buy	0.05
+P00055	P01012	Subassembly	1
+P00574	P01013	Subassembly	1
+P00575	P00020	Subassembly	0
+P00054	P01014	Subassembly	1
+P00062	P01015	Purchased Inspection	1
+P00062	P00223	Purchased Inspection	5
+P00062	P00185	Purchased Inspection	27
+P00062	P01016	Purchased Inspection	3
+P00062	P01017	Purchased Inspection	1
+P00580	P01018	Subassembly	1
+P00580	P01019	Subassembly	1
+P00071	P01020	Purchased Inspection	0.03
+P00077	P00048	Subassembly	0.04
+P00085	P01021	Subassembly	0.02
+P00586	P00858	Subassembly	3
+P00093	P01022	Subassembly	1
+P00093	P01023	Subassembly	3
+P00102	P01024	Purchased Inspection	3
+P00102	P01025	Purchased Inspection	3
+P00102	P00458	Purchased Inspection	1
+P00102	P00657	Purchased Inspection	1
+P00102	P01026	Purchased Inspection	2
+P00102	P00954	Purchased Inspection	1
+P00102	P00955	Purchased Inspection	1
+P00102	P01027	Purchased Inspection	2
+P00102	P01028	Purchased Inspection	4
+P00102	P01029	Purchased Inspection	1
+P00102	P01030	Purchased Inspection	2
+P00102	P00260	Purchased Inspection	3
+P00113	P01031	Subassembly	1
+P00396	P00911	Subassembly	1
+P00396	P00026	Subassembly	1
+P00125	P01032	Phantom Item	1
+P00125	P01033	Phantom Item	1
+P00125	P01034	Phantom Item	0
+P00125	P01035	Phantom Item	1
+P00125	P01036	Phantom Item	1
+P00125	P01037	Phantom Item	1
+P00125	P01038	Phantom Item	1
+P00405	P00608	Subassembly	1
+P00131	P01039	Subassembly	2
+P00136	P00417	Subassembly	1
+P00136	P01040	Subassembly	1
+P00138	P01041	Subassembly	1
+P00138	P00160	Subassembly	1
+P00915	P01042	Subassembly	1
+P00147	P00146	Finished Good - Serialized Buy	1
+P00149	P00764	Phantom Item	0.01
+P00152	P01043	Subassembly	1
+P00148	P00553	Subassembly	1
+P00146	P01044	Subassembly	1
+P00158	P01045	Subassembly	1
+P00162	P01046	Phantom Item	1
+P00162	P01047	Phantom Item	1
+P00162	P01048	Phantom Item	1
+P00168	P00770	Subassembly	1
+P00172	P00175	Finished Good - Serialized Buy	2
+P00172	P00535	Finished Good - Serialized Buy	1
+P00920	P00100	Subassembly	1
+P00130	P00178	Subassembly	1
+P00101	P00134	Subassembly	0.01
+P00414	P00408	Subassembly	0.03
+P00414	P00768	Subassembly	1
+P00416	P01049	Purchased Inspection	1
+P01050	P01051	null	1
+P00514	P00621	Finished Good - Serialized Buy	1
+P00772	P01052	Subassembly	1
+P00183	P01053	Purchased Inspection	1
+P00183	P01054	Purchased Inspection	1
+P00183	P00954	Purchased Inspection	2
+P00183	P01055	Purchased Inspection	4
+P00183	P01056	Purchased Inspection	1
+P00183	P01057	Purchased Inspection	2
+P00183	P01058	Purchased Inspection	2
+P00183	P01059	Purchased Inspection	2
+P00183	P01060	Purchased Inspection	58
+P00183	P01061	Purchased Inspection	1
+P00183	P01062	Purchased Inspection	1
+P00183	P00179	Purchased Inspection	1
+P00183	P01063	Purchased Inspection	1
+P00183	P01064	Purchased Inspection	1
+P00202	P01065	Subassembly	4
+P00202	P00503	Subassembly	2
+P00202	P01066	Subassembly	8
+P00202	P00183	Subassembly	1
+P00508	P00289	Phantom Item	1
+P00439	P00768	Subassembly	1
+P00201	P00095	Subassembly	1
+P00201	P00572	Subassembly	1
+P00201	P00703	Subassembly	1
+P00209	P01067	Purchased Inspection	8
+P00209	P01068	Purchased Inspection	4
+P00209	P01069	Purchased Inspection	24
+P00209	P01070	Purchased Inspection	4
+P00209	P01071	Purchased Inspection	2
+P00209	P01072	Purchased Inspection	3
+P00209	P01073	Purchased Inspection	4
+P00209	P01074	Purchased Inspection	1
+P00209	P01075	Purchased Inspection	1
+P00209	P01076	Purchased Inspection	1
+P00209	P00103	Purchased Inspection	9
+P00209	P00065	Purchased Inspection	1
+P00209	P01077	Purchased Inspection	1
+P00209	P01078	Purchased Inspection	4
+P00209	P01079	Purchased Inspection	8
+P00209	P01080	Purchased Inspection	4
+P00209	P01081	Purchased Inspection	8
+P00209	P01053	Purchased Inspection	1
+P00209	P01082	Purchased Inspection	6
+P00209	P00375	Purchased Inspection	27
+P00209	P01083	Purchased Inspection	1
+P00209	P01084	Purchased Inspection	17
+P00209	P01085	Purchased Inspection	1
+P00209	P01086	Purchased Inspection	2
+P00209	P01087	Purchased Inspection	8
+P00209	P01088	Purchased Inspection	22
+P00209	P01089	Purchased Inspection	4
+P00209	P01090	Purchased Inspection	8
+P00209	P01091	Purchased Inspection	1
+P00209	P01092	Purchased Inspection	1
+P00209	P01093	Purchased Inspection	8
+P00209	P01094	Purchased Inspection	2
+P00209	P00186	Purchased Inspection	7
+P00209	P01095	Purchased Inspection	36
+P00209	P01096	Purchased Inspection	2
+P00209	P01097	Purchased Inspection	1
+P00209	P01098	Purchased Inspection	3
+P00209	P01099	Purchased Inspection	8
+P00209	P01060	Purchased Inspection	59
+P00209	P01100	Purchased Inspection	4
+P00209	P01101	Purchased Inspection	1
+P00209	P01102	Purchased Inspection	12
+P00209	P00786	Purchased Inspection	1
+P00209	P01103	Purchased Inspection	1
+P00209	P00789	Purchased Inspection	1
+P00209	P01104	Purchased Inspection	1
+P00209	P01105	Purchased Inspection	1
+P00209	P01106	Purchased Inspection	1
+P00209	P01107	Purchased Inspection	2
+P00209	P01108	Purchased Inspection	1
+P00209	P01109	Purchased Inspection	6
+P00209	P01110	Purchased Inspection	2
+P00209	P01111	Purchased Inspection	1
+P00209	P01112	Purchased Inspection	4
+P00209	P01113	Purchased Inspection	6
+P00209	P01114	Purchased Inspection	3
+P00261	P01115	Subassembly	2
+P00261	P00354	Subassembly	1
+P00261	P00697	Subassembly	1
+P00261	P00277	Subassembly	25
+P00261	P00983	Subassembly	13
+P00261	P00431	Subassembly	1
+P00261	P00293	Subassembly	1
+P00261	P00300	Subassembly	1
+P00261	P00303	Subassembly	0.01
+P00273	P00359	Subassembly	1
+P00273	P00982	Subassembly	2
+P00273	P01116	Subassembly	1
+P00280	P00701	Subassembly	4
+P00280	P00986	Subassembly	2
+P00280	P00847	Subassembly	1
+P00280	P01117	Subassembly	1
+P00280	P00261	Subassembly	1
+P00285	P00281	Subassembly	20.5
+P00285	P00845	Subassembly	2
+P00006	P00851	Subassembly	2
+P00006	P00288	Subassembly	1
+P00006	P00852	Subassembly	2
+P00006	P01118	Subassembly	2
+P00005	P00848	Subassembly	3
+P00005	P00286	Subassembly	2
+P00005	P00509	Subassembly	7
+P00005	P01118	Subassembly	2
+P00003	P00006	Finished Good - Serialized Buy	1
+P00010	P00004	Finished Good - Serialized Buy	1
+P00010	P00526	Finished Good - Serialized Buy	1
+P00010	P00315	Finished Good - Serialized Buy	1
+P00001	P00532	Finished Good - Serialized Buy	2
+P00001	P00520	Finished Good - Serialized Buy	2
+P00001	P00526	Finished Good - Serialized Buy	1
+P00004	P00312	Finished Good - Serialized Buy	1
+P00293	P00031	Subassembly	1
+P00293	P00301	Subassembly	1
+P00293	P00282	Subassembly	1
+P00293	P00306	Subassembly	5
+P00293	P00302	Subassembly	1
+P00293	P00515	Subassembly	1
+P00293	P00307	Subassembly	1
+P00298	P00855	Subassembly	2
+P00298	P00856	Subassembly	1
+P00298	P00514	Subassembly	1
+P00298	P00306	Subassembly	5
+P00298	P00303	Subassembly	0.01
+P00300	P00513	Subassembly	1
+P00300	P00295	Subassembly	2
+P00300	P00059	Subassembly	1
+P00300	P00856	Subassembly	1
+P00304	P00516	Subassembly	1
+P00304	P00281	Subassembly	2.5
+P00304	P00990	Subassembly	2
+P00304	P00303	Subassembly	0.01
+P00312	P01119	Phantom Item	1
+P00520	P01120	Subassembly	1
+P00207	P01121	Phantom Item	14
+P00523	P01122	null	1
+P00526	P00511	Finished Good - Serialized Buy	2
+P00526	P01123	Finished Good - Serialized Buy	2
+P00526	P01124	Finished Good - Serialized Buy	1
+P01125	P00289	Subassembly	2
+P00315	P01126	Phantom Item	8
+P00315	P01127	Phantom Item	2
+P00315	P01128	Phantom Item	1
+P00319	P00435	Phantom Item	1
+P00319	P01129	Phantom Item	1
+P00319	P01130	Phantom Item	1
+P00321	P00315	Phantom Item	1
+P00865	P01131	Subassembly	0
+P01131	P00326	Subassembly	1
+P00996	P00326	Subassembly	1
+P00718	P01132	Subassembly	0.1
+P00154	P00538	Subassembly	1
+P00550	P00719	Subassembly	1
+P01133	P01134	Purchased Inspection	0.05
+P00014	P01135	Subassembly	1
+P00014	P01136	Subassembly	1
+P00335	P01137	Subassembly	1
+P00019	P00722	Subassembly	1
+P00025	P01138	Subassembly	1
+P00724	P00058	Subassembly	0.01
+P00342	P00026	Subassembly	0.03
+P00336	P00342	Subassembly	1
+P00336	P00726	Subassembly	1
+P00726	P00026	Subassembly	0.03
+P00031	P00551	Finished Good - Serialized Buy	1
+P00576	P01139	Phantom Item	1
+P00033	P00155	Subassembly	1
+P01004	P01140	Subassembly	1
+P00544	P01141	Subassembly	1
+P00544	P01142	Subassembly	0
+P00556	P00554	Subassembly	0
+P00558	P00876	Subassembly	1.27
+P00351	P00349	Finished Good - Serialized Buy	1
+P00351	P00718	Finished Good - Serialized Buy	1
+P00281	P01143	Subassembly	2
+P00173	P01144	Phantom Item	1
+P00173	P01145	Phantom Item	2
+P00539	P01146	Subassembly	1
+P00276	P00083	Finished Good - Serialized Buy	1
+P00496	P00040	Subassembly	2
+P00502	P00355	Subassembly	6.8
+P00359	P00040	Subassembly	2
+P00047	P01147	Subassembly	0
+P00049	P00081	Finished Good - Serialized Buy	1
+P00051	P00401	Finished Good - Serialized Buy	0.01
+P00051	P00050	Finished Good - Serialized Buy	1
+P00052	P00035	Subassembly	1
+P00570	P00015	Finished Good - Serialized Buy	2
+P00574	P00562	Subassembly	1
+P00574	P00057	Subassembly	1
+P00575	P01148	Subassembly	1
+P00059	P00619	Purchased No Inspection	1
+P00054	P00575	Subassembly	1
+P00054	P00132	Subassembly	0
+P00062	P00954	Purchased Inspection	2
+P00062	P00955	Purchased Inspection	2
+P00062	P01149	Purchased Inspection	5
+P00062	P00187	Purchased Inspection	0.5
+P00062	P00748	Purchased Inspection	2
+P00083	P00014	Subassembly	1.09
+P00083	P01150	Subassembly	1
+P00083	P01151	Subassembly	1
+P00083	P01152	Subassembly	0
+P00083	P01153	Subassembly	1.5
+P00559	P01154	Subassembly	1
+P00559	P01155	Subassembly	1.05
+P00085	P01156	Subassembly	0.08
+P00085	P01157	Subassembly	0.02
+P00085	P01158	Subassembly	0.05
+P00085	P01159	Subassembly	1
+P00090	P00541	Purchased No Inspection	1
+P00740	P01160	Subassembly	1
+P00093	P01161	Subassembly	1
+P00744	P01162	Subassembly	1
+P00091	P01144	Phantom Item	1
+P00091	P00353	Phantom Item	2
+P00102	P00638	Purchased Inspection	2
+P00102	P00944	Purchased Inspection	1
+P00102	P01163	Purchased Inspection	3
+P00102	P01164	Purchased Inspection	6
+P00102	P00220	Purchased Inspection	3
+P00102	P01165	Purchased Inspection	1
+P00102	P01166	Purchased Inspection	2
+P00102	P01167	Purchased Inspection	2
+P00102	P00187	Purchased Inspection	1
+P00102	P01168	Purchased Inspection	1
+P00391	P00187	Subassembly	0.01
+P00391	P00603	Subassembly	0.8
+P00113	P01169	Subassembly	1
+P00398	P00142	Subassembly	1
+P00115	P01170	Subassembly	1
+P00115	P00915	Subassembly	1
+P00396	P01171	Subassembly	150
+P00123	P01172	Subassembly	1
+P00123	P00613	Subassembly	0.25
+P00761	P01173	Subassembly	3
+P00128	P00921	Subassembly	0.25
+P00399	P00405	Subassembly	1
+P00403	P01174	Subassembly	1
+P00911	P00135	Subassembly	1
+P00135	P01175	Subassembly	1
+P00138	P01176	Subassembly	1
+P00143	P00767	Finished Good - Serialized Buy	1
+P00614	P00330	Phantom Item	0.01
+P00162	P01177	Phantom Item	1
+P00162	P01178	Phantom Item	1
+P00172	P00032	Finished Good - Serialized Buy	1
+P00174	P00173	Finished Good - Serialized Buy	1
+P00296	P00032	Finished Good - Serialized Buy	1
+P00176	P00133	Subassembly	1
+P00413	P00100	Subassembly	1
+P00129	P00178	Subassembly	1
+P00416	P00181	Purchased Inspection	1
+P00514	P00090	Finished Good - Serialized Buy	1
+P00621	P00091	Finished Good - Serialized Buy	1
+P00183	P01082	Purchased Inspection	1
+P00183	P01179	Purchased Inspection	1
+P00183	P00236	Purchased Inspection	2
+P00183	P00825	Purchased Inspection	5
+P00183	P01180	Purchased Inspection	2
+P00183	P01181	Purchased Inspection	1
+P00183	P01182	Purchased Inspection	2
+P00183	P01183	Purchased Inspection	3
+P00183	P01184	Purchased Inspection	1
+P00183	P01185	Purchased Inspection	1
+P00183	P01186	Purchased Inspection	4
+P00183	P01187	Purchased Inspection	24
+P00183	P01188	Purchased Inspection	7
+P00183	P01189	Purchased Inspection	2
+P00183	P01190	Purchased Inspection	60
+P00183	P01191	Purchased Inspection	2
+P00183	P01192	Purchased Inspection	1
+P00183	P01193	Purchased Inspection	2
+P00183	P01194	Purchased Inspection	1
+P00504	P01195	Purchased Inspection	1
+P00431	P00185	Purchased Inspection	3
+P00431	P01196	Purchased Inspection	1
+P00202	P01197	Subassembly	1
+P00202	P00416	Subassembly	1
+P00202	P01198	Subassembly	1
+P00202	P01199	Subassembly	1
+P01200	P01051	null	1
+P00206	P00289	Finished Good - Serialized Buy	1
+P00170	P00133	Subassembly	1
+P00440	P00438	Subassembly	1
+P00439	P00922	Subassembly	1
+P00209	P01201	Purchased Inspection	22
+P00209	P01202	Purchased Inspection	7
+P00209	P01203	Purchased Inspection	19
+P00209	P00577	Purchased Inspection	6
+P00209	P01204	Purchased Inspection	4
+P00209	P01205	Purchased Inspection	5
+P00209	P01206	Purchased Inspection	3
+P00209	P01207	Purchased Inspection	2
+P00209	P01208	Purchased Inspection	2
+P00209	P01209	Purchased Inspection	4
+P00209	P01210	Purchased Inspection	1
+P00209	P01211	Purchased Inspection	1
+P00209	P01212	Purchased Inspection	1
+P00209	P00894	Purchased Inspection	8
+P00209	P01213	Purchased Inspection	6
+P00209	P01214	Purchased Inspection	1
+P00209	P01215	Purchased Inspection	6
+P00209	P01216	Purchased Inspection	2
+P00209	P01217	Purchased Inspection	4
+P00209	P01218	Purchased Inspection	15
+P00209	P01219	Purchased Inspection	1
+P00209	P01220	Purchased Inspection	2
+P00209	P01221	Purchased Inspection	3
+P00209	P01222	Purchased Inspection	1
+P00209	P00775	Purchased Inspection	8
+P00209	P00777	Purchased Inspection	4
+P00209	P01057	Purchased Inspection	11
+P00209	P01223	Purchased Inspection	2
+P00209	P01224	Purchased Inspection	4
+P00209	P01225	Purchased Inspection	1
+P00209	P01226	Purchased Inspection	2
+P00209	P01227	Purchased Inspection	1
+P00209	P01228	Purchased Inspection	1
+P00209	P01229	Purchased Inspection	2
+P00209	P01230	Purchased Inspection	6
+P00209	P01231	Purchased Inspection	2
+P00209	P01232	Purchased Inspection	1
+P00209	P01233	Purchased Inspection	2
+P00209	P01234	Purchased Inspection	3
+P00209	P01235	Purchased Inspection	1
+P00209	P00744	Purchased Inspection	1
+P00209	P01236	Purchased Inspection	1
+P00209	P00190	Purchased Inspection	52
+P00209	P01051	Purchased Inspection	1
+P00209	P01237	Purchased Inspection	1
+P00209	P01238	Purchased Inspection	1
+P00209	P01239	Purchased Inspection	2
+P00209	P00193	Purchased Inspection	1
+P00209	P00194	Purchased Inspection	1
+P00209	P01240	Purchased Inspection	2
+P00209	P01241	Purchased Inspection	1
+P00209	P01242	Purchased Inspection	1
+P00209	P01243	Purchased Inspection	2
+P00209	P01244	Purchased Inspection	1
+P00209	P01245	Purchased Inspection	8
+P00209	P01246	Purchased Inspection	4
+P00209	P01247	Purchased Inspection	1
+P00209	P01248	Purchased Inspection	1
+P00209	P01249	Purchased Inspection	8
+P00261	P00507	Subassembly	9
+P00261	P00039	Subassembly	1
+P00261	P00358	Subassembly	1
+P00261	P00503	Subassembly	1
+P00261	P01116	Subassembly	1
+P00261	P00698	Subassembly	7
+P00261	P00699	Subassembly	11
+P00261	P00700	Subassembly	3
+P00273	P00507	Subassembly	9
+P00273	P01115	Subassembly	2
+P00273	P00358	Subassembly	1
+P00273	P00271	Subassembly	1
+P00273	P00431	Subassembly	1
+P00273	P00499	Subassembly	9
+P00273	P00209	Subassembly	1
+P00273	P00694	Subassembly	1
+P00273	P00272	Subassembly	2
+P00280	P00275	Subassembly	2
+P00280	P00846	Subassembly	8
+P00280	P00507	Subassembly	8
+P00280	P00053	Subassembly	2
+P00280	P00885	Subassembly	2
+P00285	P01117	Subassembly	1
+P00285	P00284	Subassembly	1
+P00285	P00985	Subassembly	1
+P00285	P00885	Subassembly	2
+P00006	P00987	Subassembly	1
+P00005	P00007	Subassembly	8
+P00005	P00849	Subassembly	4
+P00005	P00850	Subassembly	8
+P00010	P01125	Finished Good - Serialized Buy	1
+P00010	P00322	Finished Good - Serialized Buy	1
+P00001	P00008	Finished Good - Serialized Buy	1
+P00001	P01250	Finished Good - Serialized Buy	4
+P00004	P00289	Finished Good - Serialized Buy	3
+P00293	P00707	Subassembly	1
+P00298	P00294	Subassembly	1
+P00298	P00990	Subassembly	3
+P00300	P00506	Subassembly	1
+P00300	P00857	Subassembly	1
+P00300	P00990	Subassembly	2
+P00304	P00295	Subassembly	2
+P00308	P01251	Purchased Inspection	1
+P00310	P01252	Phantom Item	1
+P00520	P00289	Subassembly	2
+P00207	P01253	Phantom Item	1
+P00292	P00319	Subassembly	1
+P00526	P00289	Finished Good - Serialized Buy	1
+P01125	P00989	Subassembly	1
+P01125	P00521	Subassembly	1
+P00321	P00511	Phantom Item	1
+P00321	P00512	Phantom Item	1
+P00321	P00314	Phantom Item	1
+P00092	P00717	Subassembly	1
+P00771	P00997	Subassembly	1
