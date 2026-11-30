@@ -11,9 +11,9 @@ Each folder is one topic, prefixed with the year it was written. Topics marked �
 | 2018 | [Spark GraphX BOM Explosion](2018-spark-graphx-bom-explosion/) | White paper on exploding hierarchical Bill of Materials data in Hadoop/Spark with GraphX and the Pregel API, the way Oracle's `CONNECT BY` does it (LEVEL, PATH, rolled-up quantities). Includes Scala code, a line-by-line [code explanation](2018-spark-graphx-bom-explosion/Code%20Explanation.md), and sample input/output data. |
 | 2021 | [Google Cloud DLP](2021-google-cloud-dlp/DLP.md) | Overview of Google Cloud Data Loss Prevention: a reference architecture, infoTypes and likelihood, inspection jobs, de-identification (masking, redaction, crypto-based tokenization), and pricing. |
 | 2023 | [looker_iot](https://github.com/sarath-mec/looker_iot) ↗ | Looker dashboards, LookML and custom visualizations: HTML KPI tile plugins, nested-hierarchy explores in BigQuery with level-aware LookML fields. Separate repo, archived. |
+| 2023 | [aws-dms-sample-oracle-db](https://github.com/sarath-mec/aws-dms-sample-oracle-db) ↗ | Oracle sample database scripts for testing AWS DMS and SCT. Separate repo, archived. |
 | 2024 | [Document AI Layout Parser](2024-docai-layout-parser/) | Notebook that rebuilds Google Cloud Document AI output (flat blocks, paragraphs, lines and tokens linked by text offsets) into a nested page → block → paragraph → line → token tree with rotated bounding boxes. Includes sample PDFs and JSON responses for several pretrained and custom processors. |
-| 2025 | [aws-dms-sample-oracle-db](https://github.com/sarath-mec/aws-dms-sample-oracle-db) ↗ | Oracle sample database scripts for testing AWS DMS and SCT. Separate repo, archived. |
-| 2025 | [hocr-proofreader](https://github.com/sarath-mec/hocr-proofreader) ↗ | Browser-based tool to proofread and correct hOCR OCR output side by side with the scanned page. Separate repo, archived. |
+| 2024 | [hocr-proofreader](https://github.com/sarath-mec/hocr-proofreader) ↗ | Browser-based tool to proofread and correct hOCR OCR output side by side with the scanned page. Separate repo, archived. |
 
 ## Data Validation Repos
 
