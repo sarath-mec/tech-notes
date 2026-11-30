@@ -24,7 +24,8 @@ DECLARE
   L_IND_COL           NUMBER;
   L_ROW_ZERO          NUMBER;
   L_INVALID           NUMBER;
-  L_DUP_FLG           NUMBER;
+  L_DUP_FLG           NUMBER := 0;
+  L_EXTRA_FLG         NUMBER := 0;
   --
   L_PRM_FLG           NUMBER;
   L_UNQ_FLG           NUMBER;
@@ -177,6 +178,21 @@ DECLARE
       RETURN NULL;
   END;
   --
+  --Validate an object name before it is concatenated into dynamic SQL
+  FUNCTION IS_SQL_NAME (c_name VARCHAR2)
+  RETURN BOOLEAN IS
+  o_name VARCHAR2(400);
+  BEGIN
+    IF c_name IS NULL THEN
+      RETURN FALSE;
+    END IF;
+    o_name := DBMS_ASSERT.SIMPLE_SQL_NAME(c_name);
+    RETURN TRUE;
+  EXCEPTION
+    WHEN OTHERS THEN
+      RETURN FALSE;
+  END;
+  --
   PROCEDURE LOG_MSG (c_result_type VARCHAR2, c_table_name VARCHAR2,
                      c_column_name VARCHAR2, c_data_id VARCHAR2,
                      c_msg_param VARCHAR2, c_msg_log CLOB DEFAULT NULL)
@@ -245,8 +261,8 @@ BEGIN
       BEGIN
         L_STATEMENT   := 10;
         L_LOG_DATE    := SYSDATE;
-        L_TAB_NAME    := R_TAB.TABLE_NAME;
-        L_TAB_OWNER   := R_TAB.TABLE_OWNER;
+        L_TAB_NAME    := DBMS_ASSERT.SIMPLE_SQL_NAME(R_TAB.TABLE_NAME);
+        L_TAB_OWNER   := DBMS_ASSERT.SCHEMA_NAME(R_TAB.TABLE_OWNER);
         --Update Table as Running
         UPDATE_MODULE(L_TAB_NAME, L_THREADID||'-RUNNING', L_THREADID||'-WAITING');
         C_ROW_WID     := '';
@@ -282,6 +298,8 @@ BEGIN
                DECODE(BITAND(SCAN_FLAG_BIT,4), 4, 1, 0)
         INTO L_ROW_WID_SCAN, L_EXCH_RATE_SCAN, L_INTEGRATION_SCAN
         FROM X_DWS_PARAM;
+        --Duplicate-key check on INTEGRATION_ID is driven by scan bit 4
+        L_DUP_FLG := L_INTEGRATION_SCAN;
         --INTEGRATION_CHECK column check
         IF C_INTEGRATION IS NULL THEN
           LOG_MSG('INTEGRATION_CHECK', L_TAB_NAME, '#METADATA#', 'NA', 'INTEGRATION_ID not present');
@@ -385,17 +403,17 @@ BEGIN
                   ELSE
                     IF REGEXP_LIKE(R_TAB_COL.COLUMN_NAME, '1') THEN
                       L_ADD_CHAR1 := '(select max(global1_curr_code) from '||L_TAB_OWNER||'.w_global_curr_g where datasource_num_id=o.datasource_num_id)';
-                      L_ADD_CHAR0 := 'select 1 from w_exch_rate_g a,w_global_curr_g b where a.datasource_num_id=b.datasource_num_id '||
+                      L_ADD_CHAR0 := 'select 1 from '||L_TAB_OWNER||'.w_exch_rate_g a,'||L_TAB_OWNER||'.w_global_curr_g b where a.datasource_num_id=b.datasource_num_id '||
                                        'and a.rate_type=b.global1_rate_type and a.to_curcy_cd=b.global1_curr_code and '||
                                        'a.from_curcy_cd=o.doc_curr_code and a.datasource_num_id=o.datasource_num_id and a.exch_rate=o.';
                     ELSIF REGEXP_LIKE(R_TAB_COL.COLUMN_NAME, '2') THEN
                       L_ADD_CHAR1 := '(select max(global2_curr_code) from '||L_TAB_OWNER||'.w_global_curr_g where datasource_num_id=o.datasource_num_id)';
-                      L_ADD_CHAR0 := 'select 1 from w_exch_rate_g a,w_global_curr_g b where a.datasource_num_id=b.datasource_num_id '||
+                      L_ADD_CHAR0 := 'select 1 from '||L_TAB_OWNER||'.w_exch_rate_g a,'||L_TAB_OWNER||'.w_global_curr_g b where a.datasource_num_id=b.datasource_num_id '||
                                        'and a.rate_type=b.global2_rate_type and a.to_curcy_cd=b.global2_curr_code and '||
                                        'a.from_curcy_cd=o.doc_curr_code and a.datasource_num_id=o.datasource_num_id and a.exch_rate=o.';
                     ELSIF REGEXP_LIKE(R_TAB_COL.COLUMN_NAME, '3') THEN
                       L_ADD_CHAR1 := '(select max(global3_curr_code) from '||L_TAB_OWNER||'.w_global_curr_g where datasource_num_id=o.datasource_num_id)';
-                      L_ADD_CHAR0 := 'select 1 from w_exch_rate_g a,w_global_curr_g b where a.datasource_num_id=b.datasource_num_id '||
+                      L_ADD_CHAR0 := 'select 1 from '||L_TAB_OWNER||'.w_exch_rate_g a,'||L_TAB_OWNER||'.w_global_curr_g b where a.datasource_num_id=b.datasource_num_id '||
                                        'and a.rate_type=b.global3_rate_type and a.to_curcy_cd=b.global3_curr_code and '||
                                        'a.from_curcy_cd=o.doc_curr_code and a.datasource_num_id=o.datasource_num_id and a.exch_rate=o.';
                     END IF;
@@ -422,12 +440,15 @@ BEGIN
                 LOG_MSG(R_TAB_COL.RESULT_TYPE, L_TAB_NAME, R_TAB_COL.COLUMN_NAME, '#', '', L_COMMENT);
                 L_COMMENT := 'PROCESS';
               ELSIF R_TAB_COL.RESULT_TYPE = 'WID_CHECK' THEN
-                FOR R_INDEX_CHECK IN C_INDEX_CHECK(R_TAB_COL.FK_TABLE, R_TAB_COL.FK_COLUMN, L_TAB_OWNER) LOOP
-                  IF L_ROW_WID_SCAN = 1 THEN 
-                    L_ADD_CHAR1 := R_TAB_COL.FK_COLUMN;
-                    EXIT;
-                  END IF;
-                END LOOP;
+                --FK names can come from the user setup sheet: only use valid SQL names
+                IF IS_SQL_NAME(R_TAB_COL.FK_TABLE) AND IS_SQL_NAME(R_TAB_COL.FK_COLUMN) THEN
+                  FOR R_INDEX_CHECK IN C_INDEX_CHECK(R_TAB_COL.FK_TABLE, R_TAB_COL.FK_COLUMN, L_TAB_OWNER) LOOP
+                    IF L_ROW_WID_SCAN = 1 THEN
+                      L_ADD_CHAR1 := R_TAB_COL.FK_COLUMN;
+                      EXIT;
+                    END IF;
+                  END LOOP;
+                END IF;
                 IF L_ADD_CHAR1 IS NOT NULL THEN --RELATED_TABLE WITH INDEX EXIST
                   L_COMMENT := 'CASE WHEN NVL('||R_TAB_COL.COLUMN_NAME||',0)=0 THEN NULL WHEN (select max('||R_TAB_COL.FK_COLUMN||') from '||
                                L_TAB_OWNER||'.'||R_TAB_COL.FK_TABLE||' where '||R_TAB_COL.FK_COLUMN||'=o.'||R_TAB_COL.COLUMN_NAME||') IS NULL THEN 1 END';
@@ -438,14 +459,15 @@ BEGIN
                 ELSE
                   DYN_STMT0 := DYN_STMT0||'0 C'||L_COUNT_OTR||'_OTHER,'||CHR(10);
                   --Checking if FK column present in FK table
-                  L_ADD_CHAR1 := COL_CHECK(R_TAB_COL.FK_TABLE, R_TAB_COL.FK_COLUMN, L_TAB_OWNER);
+                  L_ADD_CHAR1 := CASE WHEN IS_SQL_NAME(R_TAB_COL.FK_TABLE) AND IS_SQL_NAME(R_TAB_COL.FK_COLUMN)
+                                      THEN COL_CHECK(R_TAB_COL.FK_TABLE, '^'||R_TAB_COL.FK_COLUMN||'$', L_TAB_OWNER) END;
                   IF R_TAB_COL.FK_TABLE IS NULL THEN
                     L_ADD_CHAR0 := 'Cross-WID skip : <blank>';
                     LOG_MSG(R_TAB_COL.RESULT_TYPE, L_TAB_NAME, R_TAB_COL.COLUMN_NAME, '#', L_ADD_CHAR0, '');
                     L_COMMENT := 'SKIP-NOVALUE';
                   ELSIF L_ADD_CHAR1 IS NULL THEN
                     L_ADD_CHAR0 := 'Cross-WID skip : <invalid> '||R_TAB_COL.FK_TABLE||'.'||R_TAB_COL.FK_COLUMN;
-                    L_COMMENT := 'SELECT * FROM USER_TAB_COLUMNS WHERE TABLE_NAME='||R_TAB_COL.FK_TABLE||' AND COLUMN_NAME='||R_TAB_COL.FK_COLUMN;
+                    L_COMMENT := 'SELECT * FROM USER_TAB_COLUMNS WHERE TABLE_NAME='''||R_TAB_COL.FK_TABLE||''' AND COLUMN_NAME='''||R_TAB_COL.FK_COLUMN||'''';
                     LOG_MSG(R_TAB_COL.RESULT_TYPE, L_TAB_NAME, R_TAB_COL.COLUMN_NAME, '#', L_ADD_CHAR0, L_COMMENT);
                     L_COMMENT := 'SKIP-INVALID';
                   ELSE
@@ -573,6 +595,7 @@ BEGIN
           --INTEGRATION_CHECK query build
           L_INVALID := 0;
           L_UNQ_FLG := 0;
+          L_EXTRA_FLG := 0;
           C_STDCOLUMN := '';
           C_INDCOLUMN := '';
           L_COMMENT   := '';
@@ -635,6 +658,7 @@ BEGIN
             END IF;
             L_ADD_CHAR0 := LTRIM(RTRIM(L_ADD_CHAR0,','),','); --Missing Index Columns
             L_ADD_CHAR1 := LTRIM(RTRIM(L_ADD_CHAR1,','),','); --Additional Index Columns
+            L_EXTRA_FLG := CASE WHEN L_ADD_CHAR1 IS NOT NULL THEN 1 ELSE 0 END;
             IF L_ADD_CHAR0 IS NOT NULL THEN
               LOG_MSG('INTEGRATION_CHECK', L_TAB_NAME, '#METADATA#', 'NA', L_COMMENT||'-Missing index columns: '||L_ADD_CHAR0);
             END IF;
@@ -772,7 +796,7 @@ BEGIN
           --
           IF R_TAB.INTEGRATION_CHECK = 'Y' AND C_INTEGRATION IS NOT NULL AND L_DUP_FLG = 1 THEN
             IF L_IND_COL = 0 THEN
-              IF L_STD_COL = 0 THEN
+              IF L_STD_COL = 0 AND L_EXTRA_FLG = 1 THEN
                 LOG_MSG('INTEGRATION_CHECK', L_TAB_NAME, C_INDCOLUMN, 'NA', 'Unnecessary additional index columns');
               ELSIF L_STD_COL > 0 THEN
                 LOG_MSG('INTEGRATION_CHECK', L_TAB_NAME, C_INDCOLUMN, 'NA', 'Verify additional index columns');
@@ -822,7 +846,7 @@ BEGIN
                            'FROM '||L_TAB_OWNER||'.'||L_TAB_NAME||' O WHERE '||CASE WHEN C_ROW_WID='ROW_WID' THEN 'ROW_WID<>0 ' ELSE '1=1 ' END||
                            'AND EXISTS (SELECT 1 FROM '||L_TAB_OWNER||'.'||L_TAB_NAME||' WHERE ROWID<>O.ROWID AND INTEGRATION_ID=O.INTEGRATION_ID '||
                             CASE WHEN C_DATASRC_NUM IS NOT NULL THEN ' AND DATASOURCE_NUM_ID=O.DATASOURCE_NUM_ID' END||')';
-              DYN_STMT1 := 'SELECT COUNT(1),COUNT(BITAND(FLG,1)),COUNT(BITAND(FLG,2)),COUNT(BITAND(FLG,4)),COUNT(BITAND(FLG,8)),COUNT(BITAND(FLG,16)),COUNT(BITAND(FLG,32))'||
+              DYN_STMT1 := 'SELECT COUNT(1),COUNT(NULLIF(BITAND(FLG,1),0)),COUNT(NULLIF(BITAND(FLG,2),0)),COUNT(NULLIF(BITAND(FLG,4),0)),COUNT(NULLIF(BITAND(FLG,8),0)),COUNT(NULLIF(BITAND(FLG,16),0)),COUNT(NULLIF(BITAND(FLG,32),0))'||
                       'FROM (SELECT CASE WHEN EFF_FM_DT >= EFF_TO_DT THEN 1 ELSE 0 END+CASE WHEN CURR_FLG NOT IN (''N'',''Y'') THEN 2 ELSE 0 END+'||
                      'CASE WHEN EFF_FM_DT IS NULL THEN 4 ELSE 0 END+CASE WHEN LD_CR_FLG IS NULL AND CURR_FLG <> ''Y'' THEN 8 ELSE 0 END+'||
                      'CASE WHEN LD_CR_FLG IS NOT NULL AND CURR_FLG = ''Y'' THEN 16 ELSE 0 END+CASE WHEN EFF_FM_DT <> LAG_TO_DT THEN 32 ELSE 0 END FLG FROM '||
@@ -857,7 +881,7 @@ BEGIN
                                ' O.* FROM ('||DYN_STMT0||' AND ('||CASE WHEN C_DATASRC_NUM IS NOT NULL THEN C_DATASRC_NUM||',' END||
                                'INTEGRATION_ID) IN ( SELECT '||CASE WHEN C_DATASRC_NUM IS NOT NULL THEN C_DATASRC_NUM||',' END ||C_INTEGRATION||
                                ' FROM ('||DYN_STMT0||') WHERE '||L_ADD_CHAR0||')) O ORDER BY 3,4,5,6';
-                  LOG_MSG('SCDII_CHECK', L_TAB_NAME, C_STDCOLUMN, 'NA', LTRIM(RTRIM(L_ADD_CHAR1,''''),'''')||' # = '||L_STD_COL, L_COMMENT);
+                  LOG_MSG('SCDII_CHECK', L_TAB_NAME, C_STDCOLUMN, 'NA', LTRIM(RTRIM(L_ADD_CHAR1,''''),'''')||' # = '||L_IND_COL, L_COMMENT);
                 END IF;
                 IF L_ROW_ZERO > 0 THEN
                   L_ADD_CHAR0 := 'EFF_FM_DT IS NULL';
@@ -866,7 +890,7 @@ BEGIN
                                ' O.* FROM ('||DYN_STMT0||' AND ('||CASE WHEN C_DATASRC_NUM IS NOT NULL THEN C_DATASRC_NUM||',' END||
                                'INTEGRATION_ID) IN ( SELECT '||CASE WHEN C_DATASRC_NUM IS NOT NULL THEN C_DATASRC_NUM||',' END ||C_INTEGRATION||
                                ' FROM ('||DYN_STMT0||') WHERE '||L_ADD_CHAR0||')) O ORDER BY 3,4,5,6';
-                  LOG_MSG('SCDII_CHECK', L_TAB_NAME, C_STDCOLUMN, 'NA', LTRIM(RTRIM(L_ADD_CHAR1,''''),'''')||' # = '||L_STD_COL, L_COMMENT);
+                  LOG_MSG('SCDII_CHECK', L_TAB_NAME, C_STDCOLUMN, 'NA', LTRIM(RTRIM(L_ADD_CHAR1,''''),'''')||' # = '||L_ROW_ZERO, L_COMMENT);
                 END IF;
                 IF L_COUNT_OTR > 0 THEN
                   L_ADD_CHAR0 := 'LD_CR_FLG IS NULL AND CURR_FLG <> ''Y''';
@@ -875,7 +899,7 @@ BEGIN
                                ' O.* FROM ('||DYN_STMT0||' AND ('||CASE WHEN C_DATASRC_NUM IS NOT NULL THEN C_DATASRC_NUM||',' END||
                                'INTEGRATION_ID) IN ( SELECT '||CASE WHEN C_DATASRC_NUM IS NOT NULL THEN C_DATASRC_NUM||',' END ||C_INTEGRATION||
                                ' FROM ('||DYN_STMT0||') WHERE '||L_ADD_CHAR0||')) O ORDER BY 3,4,5,6';
-                  LOG_MSG('SCDII_CHECK', L_TAB_NAME, C_STDCOLUMN, 'NA', LTRIM(RTRIM(L_ADD_CHAR1,''''),'''')||' # = '||L_STD_COL, L_COMMENT);
+                  LOG_MSG('SCDII_CHECK', L_TAB_NAME, C_STDCOLUMN, 'NA', LTRIM(RTRIM(L_ADD_CHAR1,''''),'''')||' # = '||L_COUNT_OTR, L_COMMENT);
                 END IF;
                 IF L_DYN_FLG > 0 THEN
                   L_ADD_CHAR0 := 'LD_CR_FLG IS NOT NULL AND CURR_FLG = ''Y''';
@@ -884,7 +908,7 @@ BEGIN
                                ' O.* FROM ('||DYN_STMT0||' AND ('||CASE WHEN C_DATASRC_NUM IS NOT NULL THEN C_DATASRC_NUM||',' END||
                                'INTEGRATION_ID) IN ( SELECT '||CASE WHEN C_DATASRC_NUM IS NOT NULL THEN C_DATASRC_NUM||',' END ||C_INTEGRATION||
                                ' FROM ('||DYN_STMT0||') WHERE '||L_ADD_CHAR0||')) O ORDER BY 3,4,5,6';
-                  LOG_MSG('SCDII_CHECK', L_TAB_NAME, C_STDCOLUMN, 'NA', LTRIM(RTRIM(L_ADD_CHAR1,''''),'''')||' # = '||L_STD_COL, L_COMMENT);
+                  LOG_MSG('SCDII_CHECK', L_TAB_NAME, C_STDCOLUMN, 'NA', LTRIM(RTRIM(L_ADD_CHAR1,''''),'''')||' # = '||L_DYN_FLG, L_COMMENT);
                 END IF;
                 IF L_INVALID > 0 THEN
                   L_ADD_CHAR0 := 'EFF_FM_DT <> LAG_TO_DT';
@@ -893,7 +917,7 @@ BEGIN
                                ' O.* FROM ('||DYN_STMT0||' AND ('||CASE WHEN C_DATASRC_NUM IS NOT NULL THEN C_DATASRC_NUM||',' END||
                                'INTEGRATION_ID) IN ( SELECT '||CASE WHEN C_DATASRC_NUM IS NOT NULL THEN C_DATASRC_NUM||',' END ||C_INTEGRATION||
                                ' FROM ('||DYN_STMT0||') WHERE '||L_ADD_CHAR0||')) O ORDER BY 3,4,5,6';
-                  LOG_MSG('SCDII_CHECK', L_TAB_NAME, C_STDCOLUMN, 'NA', LTRIM(RTRIM(L_ADD_CHAR1,''''),'''')||' # = '||L_STD_COL, L_COMMENT);
+                  LOG_MSG('SCDII_CHECK', L_TAB_NAME, C_STDCOLUMN, 'NA', LTRIM(RTRIM(L_ADD_CHAR1,''''),'''')||' # = '||L_INVALID, L_COMMENT);
                 END IF;
                 L_INVALID := ROUND(L_COUNT_SCD/L_COUNT_ALL,3)*100;
                 LOG_DATA('SCDII_CHECK', L_TAB_NAME, C_STDCOLUMN, 'NA', 'FAILED', L_COUNT_ALL, L_INVALID, L_COUNT_SCD, 0, 0);

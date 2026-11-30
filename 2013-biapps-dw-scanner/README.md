@@ -1,6 +1,6 @@
 # DW Scanner: Data-Quality Scanner for Oracle BI Applications
 
-*Project code from 2013, archived as is. It is no longer maintained and is kept here for reference. Table names are standard Oracle BI Applications objects.*
+*Project code from 2013, archived with a few bugs found during the write-up fixed. It is no longer maintained and is kept here for reference. Table names are standard Oracle BI Applications objects.*
 
 ## Why this existed: BI Apps in 2013
 
@@ -55,7 +55,7 @@ GROUP BY DATASOURCE_NUM_ID
 
 The same approach is used for the integrity checks. Duplicates on the standard key, on the unique index, SCD history depth, unspecified rows and invalid data sources all come back as **six metrics from one `SELECT`**, using `COUNT(DISTINCT a||'|'||b)` instead of separate `GROUP BY … HAVING` queries. SCD2 validation evaluates **six rules in one pass** by summing them into a bitmask. The result is about three statements per table no matter how wide the table is, which made a full scan of the BI Apps warehouse practical in one run.
 
-Details: [Dynamic SQL Explained → §3](Dynamic%20SQL%20Explained.md#3-wid--etl--exchange-rate-check-sql-that-writes-plsql-l366l488).
+Details: [Dynamic SQL Explained → §3](Dynamic%20SQL%20Explained.md#3-wid--etl--exchange-rate-check-sql-that-writes-plsql-l384l510).
 
 ## BI Apps concepts in 30 seconds
 
@@ -134,7 +134,7 @@ SELECT DIM_DATE                         AS CAL_DATE,
        DIM_DATE                         AS ROW_START_TIME,
        DIM_DATE + 1                     AS ROW_END_TIME
 FROM (SELECT DATE '1990-01-01' + ROWNUM - 1 AS DIM_DATE
-      FROM DUAL CONNECT BY ROWNUM < DATE '2020-12-31' - DATE '1990-01-01');
+      FROM DUAL CONNECT BY ROWNUM <= DATE '2050-12-31' - DATE '1990-01-01' + 1);
 ```
 
 It is materialized once, with a unique index on the date and bitmap indexes on the low-cardinality attributes, so OBIEE gets warehouse-style star-join performance. Week, month, quarter and year are **plain views** over the same table, each filtered to the row that starts its period (`DAY_NAME='Sunday'`, `DAY_OF_MONTH='01'`, …). There is one source of truth and nothing to keep in sync.
@@ -165,19 +165,3 @@ The same idea extends to the **fiscal calendar**. `RT_DIM_GL_PERIOD` reads EBS `
 - **Thread balancing.** Each table gets a cost of `SUM(AVG_ROW_LEN+1) × number of checks`. Tables are ranked by size and cut into rounds of N. Within each round, `ROW_NUMBER() OVER (… ORDER BY DBMS_RANDOM.VALUE)` deals them to threads 1..N, so each thread gets one table of each size class. Progress percentages are weighted by the same cost.
 - **Fail soft.** Every table runs inside its own exception block. A failure is written to `X_DWS_MSG` as `#EXCEPTION`, together with the generated SQL and `DBMS_UTILITY.FORMAT_ERROR_BACKTRACE`, and the thread moves on. A rerun with the same `RUN_ID` retries only the failed tables.
 - **Scan feature bits.** `X_DWS_PARAM.SCAN_FLAG_BIT` turns on the expensive checks: `1` cross-WID orphan lookup, `2` exchange-rate validation, `4` integration checks. The seed sets it to `101`. That reads like the binary string "1-0-1", and as the decimal number 101 (`1100101`) it happens to give the same result: orphan checks on, exchange-rate checks off.
-
-## Known quirks (left as is)
-
-This is an archive, so the code has not been fixed. Some issues found while writing this up:
-
-- `L_DUP_FLG` is never initialized, so the duplicate-key branch of `INTEGRATION_CHECK` (`DWSCANNER.sql` ~L659/L773) never runs, and only the SCD path is taken.
-- In the SCD2 summary query, `COUNT(BITAND(FLG,n))` counts every row, because `BITAND` returns `0`, not `NULL`. Each per-rule count therefore equals the total. It should be `COUNT(NULLIF(BITAND(FLG,n),0))`. Every SCD message also prints `L_STD_COL` as its count.
-- The "delete removed columns" step in `DWS_SETUP.sql` compares `U.COLUMN_NAME = U.COLUMN_NAME` (should be `M.`), so it never removes anything.
-- The global-currency exchange-rate subqueries don't prefix `W_EXCH_RATE_G`/`W_GLOBAL_CURR_G` with the schema owner, unlike the local-currency one.
-- `DAY_DIM.sql`:
-  - `CAL_QTR` is `CEIL(MM/4)`. It should be `CEIL(MM/3)`, because April currently falls in Q1.
-  - The row generator stops at 30-Dec-2020 (an off-by-one in `ROWNUM <`), and the range ended in 2020 anyway.
-  - `CAL_WEEK` is `00` when 1 January is a Sunday.
-  - `'Day'` and `TRUNC(…,'Day')` depend on `NLS_DATE_LANGUAGE`/`NLS_TERRITORY`, so the `DAY_NAME='Sunday'` filter is locale-sensitive.
-  - `RT_DIM_GL_PERIOD_DAY.YEAR_END_DATE` is mapped from `YEAR_START_DATE`.
-- Table/column names are concatenated straight into SQL. They come from the data dictionary rather than user input, but a modern version would use `DBMS_ASSERT.ENQUOTE_NAME`.

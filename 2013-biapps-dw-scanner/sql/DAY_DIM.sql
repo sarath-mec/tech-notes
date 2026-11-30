@@ -10,22 +10,24 @@
 DROP MATERIALIZED VIEW RT_DIM_DAY;
 CREATE MATERIALIZED VIEW RT_DIM_DAY BUILD IMMEDIATE
                                                                       AS
+  --Weeks start on Sunday: TRUNC(d+1,'IW')-1 is the Sunday on or before d.
+  --'IW' (ISO Monday) does not depend on NLS_TERRITORY, unlike TRUNC(d,'Day').
   SELECT DIM_DATE                                                     AS CAL_DATE,
-    LPAD(CEIL((DIM_DATE -TRUNC(TRUNC(DIM_DATE,'YY'),'Day'))/7),2,'0') AS CAL_WEEK,
+    LPAD(FLOOR((DIM_DATE - (TRUNC(TRUNC(DIM_DATE,'YY')+1,'IW')-1))/7)+1,2,'0') AS CAL_WEEK,
     TO_CHAR(DIM_DATE, 'MM')                                           AS CAL_MONTH,
-    CEIL(TO_CHAR(DIM_DATE, 'MM')/4)                                   AS CAL_QTR,
-    CEIL(TO_CHAR(DIM_DATE, 'MM')/6)                                   AS CAL_HALF,
+    TO_NUMBER(TO_CHAR(DIM_DATE, 'Q'))                                 AS CAL_QTR,
+    CEIL(TO_NUMBER(TO_CHAR(DIM_DATE, 'MM'))/6)                        AS CAL_HALF,
     TO_CHAR(DIM_DATE, 'YYYY')                                         AS CAL_YEAR,
-    RTRIM(TO_CHAR(DIM_DATE, 'Day'))                                   AS DAY_NAME,
-    1 + DIM_DATE - TRUNC(DIM_DATE, 'Day')                             AS DAY_OF_WEEK,
+    TO_CHAR(DIM_DATE, 'fmDay', 'NLS_DATE_LANGUAGE=ENGLISH')           AS DAY_NAME,
+    1 + DIM_DATE - (TRUNC(DIM_DATE+1,'IW')-1)                         AS DAY_OF_WEEK,
     TO_CHAR(DIM_DATE, 'DD')                                           AS DAY_OF_MONTH,
     1 + DIM_DATE - TRUNC(DIM_DATE, 'YY')                              AS DAY_OF_YEAR,
     DIM_DATE                                                          AS ROW_START_TIME,
     DIM_DATE+1                                                        AS ROW_END_TIME
   FROM
-    (SELECT TO_DATE('01-01-1990', 'DD-MM-YYYY') + ROWNUM - 1 AS DIM_DATE
+    (SELECT DATE '1990-01-01' + ROWNUM - 1 AS DIM_DATE
     FROM DUAL
-      CONNECT BY ROWNUM < TO_DATE('31-12-2020', 'DD-MM-YYYY') - TO_DATE('01-01-1990', 'DD-MM-YYYY')
+      CONNECT BY ROWNUM <= DATE '2050-12-31' - DATE '1990-01-01' + 1
     );
 CREATE UNIQUE INDEX RT_DIM_DAY_U1 ON RT_DIM_DAY(CAL_DATE);
 CREATE UNIQUE INDEX RT_DIM_DAY_U2 ON RT_DIM_DAY(ROW_START_TIME,ROW_END_TIME);
@@ -174,7 +176,7 @@ CREATE OR REPLACE VIEW RT_DIM_GL_PERIOD_DAY
     GLP.QUARTER_START_DATE     AS QUARTER_START_DATE ,
     GLP.QUARTER_END_DATE       AS QUARTER_END_DATE,
     GLP.YEAR_START_DATE        AS YEAR_START_DATE,
-    GLP.YEAR_START_DATE        AS YEAR_END_DATE,
+    GLP.YEAR_END_DATE          AS YEAR_END_DATE,
     --
     --LEAD(DIM_DAY.CAL_DATE) OVER(PARTITION BY GLP.ADJUSTMENT_PERIOD_FLAG, GLP.PERIOD_SET_NAME, GLP.PERIOD_TYPE ORDER BY DIM_DATE.DIM_DATE, GLP.PERIOD_NAME) AS  CHECK_CALENDAR_DATE
     --

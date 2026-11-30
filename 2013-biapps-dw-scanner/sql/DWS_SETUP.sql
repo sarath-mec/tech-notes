@@ -121,7 +121,7 @@ BEGIN
     WHERE NOT EXISTS (SELECT 1 FROM ALL_TAB_COLUMNS U
                       WHERE U.TABLE_NAME = M.TABLE_NAME
                       AND U.OWNER = L_SCHEMA
-                      AND U.COLUMN_NAME = U.COLUMN_NAME);
+                      AND (U.COLUMN_NAME = M.COLUMN_NAME OR M.RESULT_TYPE = 'INTEGRATION_CHECK'));
     --
     --Insert INTEGRATION_CHECK rows for all tables with or without INTEGRATION_ID
     --

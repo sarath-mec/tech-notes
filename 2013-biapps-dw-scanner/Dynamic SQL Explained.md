@@ -4,7 +4,7 @@ How [`DWSCANNER.sql`](sql/DWSCANNER.sql) turns data-dictionary metadata into che
 
 The scanner never contains a query for a specific table. For each table in its thread queue it:
 
-1. **Discovers** which standard BI Apps columns exist (`COL_CHECK`, regex over `ALL_TAB_COLUMNS`, L165).
+1. **Discovers** which standard BI Apps columns exist (`COL_CHECK`, regex over `ALL_TAB_COLUMNS`, L166).
 2. **Reads** indexes (`ALL_INDEXES`/`ALL_IND_COLUMNS`) and FK metadata (`X_DWS_CHECK`).
 3. **Builds** SQL text by concatenation, keeping the same predicates to reuse later as drill-down queries.
 4. **Runs** it with `EXECUTE IMMEDIATE`, logging the text first so a failure can be reproduced.
@@ -16,7 +16,7 @@ Five kinds of dynamic statement are generated, in this order.
 
 ---
 
-## 1. Column discovery: `COL_CHECK` (L165)
+## 1. Column discovery: `COL_CHECK` (L166)
 
 ```sql
 SELECT CAST(RTRIM(XMLAGG(XMLELEMENT(C, COLUMN_NAME||',')).EXTRACT('//text()'), ',') AS VARCHAR2(400))
@@ -36,7 +36,7 @@ Returns the matching column name(s), or `NULL`. The regexes absorb naming drift 
 
 ---
 
-## 2. Empty-table probe (L271)
+## 2. Empty-table probe (L287)
 
 ```sql
 SELECT COUNT(*), COUNT(DECODE(ROW_WID,0,1,NULL))
@@ -50,7 +50,7 @@ This reads at most three rows. If the table is empty, or holds only the `ROW_WID
 
 ---
 
-## 3. WID / ETL / exchange-rate check: SQL that writes PL/SQL (L366–L488)
+## 3. WID / ETL / exchange-rate check: SQL that writes PL/SQL (L384–L510)
 
 This is the core of the scanner. A fact table can have 30–60 `*_WID` columns. Running one query per column would scan a large fact table dozens of times. Instead the scanner builds **one** select list with three counters per column and wraps it in a **generated anonymous PL/SQL block** that writes the results.
 
@@ -70,7 +70,7 @@ COUNT(DECODE(<col>,0,1,NULL))    Ci_ZERO,
 
 then a third counter, `Ci_OTHER`, which depends on the check type:
 
-**`WID_CHECK`: orphan detection (L425–L458).** The referenced dimension (`FK_TABLE`) and key (`FK_COLUMN`, usually `ROW_WID`, sometimes `SCD1_WID` for ODI-traced keys) come from the seeded metadata. Before generating the lookup, the scanner checks `ALL_IND_COLUMNS` for an index **led by** that key (`C_INDEX_CHECK`), because the lookup is a correlated scalar subquery run once per row:
+**`WID_CHECK`: orphan detection (L442–L481).** The referenced dimension (`FK_TABLE`) and key (`FK_COLUMN`, usually `ROW_WID`, sometimes `SCD1_WID` for ODI-traced keys) come from the seeded metadata. Before generating the lookup, the scanner checks `ALL_IND_COLUMNS` for an index **led by** that key (`C_INDEX_CHECK`), because the lookup is a correlated scalar subquery run once per row:
 
 ```sql
 COUNT(CASE WHEN NVL(PRODUCT_WID,0)=0 THEN NULL
@@ -78,9 +78,9 @@ COUNT(CASE WHEN NVL(PRODUCT_WID,0)=0 THEN NULL
                  where ROW_WID = o.PRODUCT_WID) IS NULL THEN 1 END) C3_OTHER,
 ```
 
-`NULL` and `0` are excluded because they are already counted, so `Ci_OTHER` counts only true orphans. `MAX()` guarantees exactly one row back, so the subquery never raises `ORA-01427`. If no supporting index exists, the fragment becomes `0 Ci_OTHER` and the status becomes `SKIP-NO-INDEX`. The skipped predicate is still saved so a person can run it by hand.
+`NULL` and `0` are excluded because they are already counted, so `Ci_OTHER` counts only true orphans. `MAX()` guarantees exactly one row back, so the subquery never raises `ORA-01427`. The FK table and column can come from the user's setup sheet, so both are checked with `DBMS_ASSERT.SIMPLE_SQL_NAME` before being concatenated. An invalid name is treated as a missing FK (`SKIP-INVALID`). The table and owner being scanned are checked the same way with `SIMPLE_SQL_NAME` and `SCHEMA_NAME`. If no supporting index exists, the fragment becomes `0 Ci_OTHER` and the status becomes `SKIP-NO-INDEX`. The skipped predicate is still saved so a person can run it by hand.
 
-**`EXCHG_RATE_CHECK` (L379–L417).** For `LOC_EXCHANGE_RATE` the target currency is the row's own `LOC_CURR_CODE`. For `GLOBALn_*` it is `W_GLOBAL_CURR_G.GLOBALn_CURR_CODE` for that data source:
+**`EXCHG_RATE_CHECK` (L397–L435).** For `LOC_EXCHANGE_RATE` the target currency is the row's own `LOC_CURR_CODE`. For `GLOBALn_*` it is `W_GLOBAL_CURR_G.GLOBALn_CURR_CODE` for that data source:
 
 ```sql
 COUNT(CASE WHEN NVL(LOC_EXCHANGE_RATE,0)=0 THEN NULL
@@ -101,7 +101,7 @@ Each predicate (the text inside `COUNT(...)`) is also written to `X_DWS_MSG` as 
 
 ### 3b. The generated block
 
-After the loop, both strings are wrapped (L474):
+After the loop, both strings are wrapped (L496):
 
 ```sql
 DECLARE
@@ -132,13 +132,13 @@ The design choices:
 - **Per data source.** `GROUP BY DATASOURCE_NUM_ID` gives one result row per source system (EBS vs. PeopleSoft vs. flat file…), which is how BI Apps teams split up work. If the table has no `DATASOURCE_NUM_ID`, the literal `'NA'` is selected and the `GROUP BY` is dropped.
 - **`ROW_WID<>0`.** The Unspecified row is excluded so it doesn't count as a zero-WID error.
 - **Why generate PL/SQL rather than `INSERT … SELECT`?** The aggregate returns one *wide* row per data source, but the results table is *narrow* (one row per column). The generated `FOR` loop unpivots it. `UNPIVOT` arrived in 11g and wasn't available on every warehouse back then.
-- **Run ID and names are literals** inside the generated block, so the block is self-contained and can be pasted into SQL*Plus. Before running, the whole text is logged as `#SQL#` (L482). On failure it is logged again with `SQLERRM` as `#EXCEPTION`.
+- **Run ID and names are literals** inside the generated block, so the block is self-contained and can be pasted into SQL*Plus. Before running, the whole text is logged as `#SQL#` (L504). On failure it is logged again with `SQLERRM` as `#EXCEPTION`.
 
-If a table has no WID columns but does have `DATASOURCE_NUM_ID`, a smaller block (L468) still records row counts per data source, which feed the health matrix.
+If a table has no WID columns but does have `DATASOURCE_NUM_ID`, a smaller block (L490) still records row counts per data source, which feed the health matrix.
 
 ### 3c. Status and invalid %
 
-The scanner reads back what the block inserted (`C_RESULTS`, L492) and computes:
+The scanner reads back what the block inserted (`C_RESULTS`, L514) and computes:
 
 ```
 INVALID_PERCENT = (COUNT_ZERO + COUNT_NULL + COUNT_OTHER) / COUNT_ALL × 100
@@ -153,7 +153,7 @@ INVALID_PERCENT = (COUNT_ZERO + COUNT_NULL + COUNT_OTHER) / COUNT_ALL × 100
 
 ### 3d. Drill-down query
 
-The predicate saved in step 3a is wrapped into a query the report shows next to the failure (L520):
+The predicate saved in step 3a is wrapped into a query the report shows next to the failure (L542):
 
 ```sql
 SELECT * FROM W_SALES_ORDER_LINE_F o
@@ -166,9 +166,9 @@ The same text that *counted* the bad rows now *returns* them, so the count and t
 
 ---
 
-## 4. Key and integrity summary: one row, six metrics (L573–L735)
+## 4. Key and integrity summary: one row, six metrics (L595–L759)
 
-### 4a. Find the unique key from metadata (`C_UNQ_IND`, L91)
+### 4a. Find the unique key from metadata (`C_UNQ_IND`, L92)
 
 For `INTEGRATION_ID`, the cursor lists every valid unique index that contains it, with its columns (`LISTAGG` by position) and which of them are nullable. The candidates are ranked so the best match comes last in the loop. The scanner then compares that index with the BI Apps standard key:
 
@@ -184,7 +184,7 @@ String surgery with `REGEXP_INSTR`/`REGEXP_REPLACE` over `'(^|,)COL,'` produces 
 - *Missing index columns: DATASOURCE_NUM_ID*
 - *Additional index columns: …*
 
-`ROW_WID` gets a similar check (L681): is it a primary key (unique and not null), unique but nullable, or not indexed at all?
+`ROW_WID` gets a similar check (L705): is it a primary key (unique and not null), unique but nullable, or not indexed at all?
 
 ### 4b. The generated summary query
 
@@ -200,7 +200,7 @@ SELECT COUNT(*) C_ALL,
 FROM OBAW.W_CUSTOMER_D
 ```
 
-Each `COUNT(DISTINCT key)` is subtracted from `COUNT(*)` to give a duplicate count. Columns that don't apply become literal `NULL`, `0` or `-1` sentinels, so the `INTO` list is always the same six variables:
+Each `COUNT(DISTINCT key)` is subtracted from `COUNT(*)` to give a duplicate count. The `C_IND` comparison is generated when scan bit `4` (integration checks) is on. When it is off, only the standard key and SCD metrics are computed. Columns that don't apply become literal `NULL`, `0` or `-1` sentinels, so the `INTO` list is always the same six variables:
 
 | Metric | Use |
 |---|---|
@@ -212,7 +212,7 @@ Each `COUNT(DISTINCT key)` is subtracted from `COUNT(*)` to give a duplicate cou
 
 ---
 
-## 5. SCD Type 2 validation: windows plus a bitmask (L807–L907)
+## 5. SCD Type 2 validation: windows plus a bitmask (L831–L931)
 
 This step only runs when step 4 found more than one row per natural key.
 
@@ -237,7 +237,7 @@ The `EXISTS … ROWID<>O.ROWID` filter keeps only keys that have more than one v
 ### 5b. Outer query: one bit per rule
 
 ```sql
-SELECT COUNT(1), COUNT(BITAND(FLG,1)), COUNT(BITAND(FLG,2)), ... COUNT(BITAND(FLG,32))
+SELECT COUNT(1), COUNT(NULLIF(BITAND(FLG,1),0)), COUNT(NULLIF(BITAND(FLG,2),0)), ... COUNT(NULLIF(BITAND(FLG,32),0))
 FROM (SELECT  CASE WHEN EFF_FM_DT >= EFF_TO_DT                   THEN  1 ELSE 0 END
             + CASE WHEN CURR_FLG NOT IN ('N','Y')                THEN  2 ELSE 0 END
             + CASE WHEN EFF_FM_DT IS NULL                        THEN  4 ELSE 0 END
@@ -257,7 +257,7 @@ FROM (SELECT  CASE WHEN EFF_FM_DT >= EFF_TO_DT                   THEN  1 ELSE 0 
 | 16 | older version still current (`LEAD` exists) | *SCD current_flag = Y for old records* |
 | 32 | gap or overlap with previous version | *SCD from_dt is not updated correctly* |
 
-Combining the rules into one bitmask lets a single pass evaluate all six. (As written, `COUNT(BITAND(...))` counts zeros too. See *Known quirks* in the [README](README.md).)
+Combining the rules into one bitmask lets a single pass evaluate all six. `NULLIF(BITAND(FLG,n),0)` turns "bit not set" into `NULL`, so each `COUNT` returns the number of rows that break that rule. `BITAND` alone returns `0`, which `COUNT` would still count.
 
 ### 5c. Drill-down per rule
 
