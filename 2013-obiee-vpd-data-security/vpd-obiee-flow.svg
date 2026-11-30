@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="330" viewBox="0 0 860 330" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+    </marker>
+  </defs>
+  <rect width="860" height="330" fill="#ffffff"/>
+
+  <!-- OBIEE -->
+  <rect x="20" y="20" width="360" height="290" rx="8" fill="#eef4fb" stroke="#7a9cc6"/>
+  <text x="36" y="44" font-weight="600" font-size="14" fill="#1f3b63">OBIEE (BI Server / RPD)</text>
+
+  <rect x="40" y="62" width="320" height="50" rx="6" fill="#fff" stroke="#7a9cc6"/>
+  <text x="54" y="83" fill="#222">1. Login → authentication init block</text>
+  <text x="54" y="101" fill="#555" font-size="12">reads bi_users → USER, GROUP</text>
+
+  <rect x="40" y="128" width="320" height="50" rx="6" fill="#fff" stroke="#7a9cc6"/>
+  <text x="54" y="149" fill="#222">2. Object-level security</text>
+  <text x="54" y="167" fill="#555" font-size="12">GROUP → app role → catalog group → dashboards</text>
+
+  <rect x="40" y="194" width="320" height="100" rx="6" fill="#fff" stroke="#7a9cc6"/>
+  <text x="54" y="215" fill="#222">3. Connection pool: execute before query</text>
+  <text x="54" y="236" fill="#555" font-size="12" font-family="Consolas, monospace">BEGIN bi_sec_ctx_pkg.set_user(</text>
+  <text x="54" y="252" fill="#555" font-size="12" font-family="Consolas, monospace">  'VALUEOF(NQ_SESSION.USER)'); END;</text>
+  <text x="54" y="274" fill="#555" font-size="12">then the report SQL: SELECT … FROM sales_fact</text>
+
+  <!-- Oracle -->
+  <rect x="480" y="20" width="360" height="290" rx="8" fill="#fbf1e9" stroke="#c79363"/>
+  <text x="496" y="44" font-weight="600" font-size="14" fill="#6b3a12">Oracle Database</text>
+
+  <rect x="500" y="62" width="320" height="50" rx="6" fill="#fff" stroke="#c79363"/>
+  <text x="514" y="83" fill="#222">bi_users</text>
+  <text x="514" y="101" fill="#555" font-size="12">user_id, group, publisher_filter (NULL = all)</text>
+
+  <rect x="500" y="128" width="320" height="50" rx="6" fill="#fff" stroke="#c79363"/>
+  <text x="514" y="149" fill="#222">set_user → application context bi_sec_ctx</text>
+  <text x="514" y="167" fill="#555" font-size="12">user_id, publisher_filter for this session</text>
+
+  <rect x="500" y="194" width="320" height="100" rx="6" fill="#fff" stroke="#c79363"/>
+  <text x="514" y="215" fill="#222">VPD policy on each fact / dimension</text>
+  <text x="514" y="236" fill="#555" font-size="12">policy function reads the context and appends</text>
+  <text x="514" y="254" fill="#555" font-size="12" font-family="Consolas, monospace">WHERE publisher_id IN ('P1','P2')</text>
+  <text x="514" y="274" fill="#555" font-size="12">no user in context → 1=0 (deny)</text>
+
+  <!-- arrows -->
+  <line x1="360" y1="87" x2="498" y2="87" stroke="#444" marker-end="url(#a)"/>
+  <line x1="360" y1="228" x2="420" y2="228" stroke="#444"/>
+  <line x1="420" y1="228" x2="420" y2="153" stroke="#444"/>
+  <line x1="420" y1="153" x2="498" y2="153" stroke="#444" marker-end="url(#a)"/>
+  <line x1="660" y1="112" x2="660" y2="126" stroke="#444" marker-end="url(#a)"/>
+  <line x1="660" y1="178" x2="660" y2="192" stroke="#444" marker-end="url(#a)"/>
+  <line x1="360" y1="270" x2="498" y2="270" stroke="#444" marker-end="url(#a)"/>
+</svg>
