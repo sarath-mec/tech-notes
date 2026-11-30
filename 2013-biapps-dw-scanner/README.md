@@ -17,6 +17,46 @@ The most common source of wrong dashboard numbers was the warehouse plumbing, no
 
 No tool shipped with the product for checking these issues across the whole warehouse. **DW Scanner** filled that gap. It installs into the BI Apps schema, discovers every warehouse table, generates the right checks for each one from the data dictionary, runs them in parallel threads, and produces a per-module, per-data-source health report.
 
+## Key highlight: one parse, one scan, every check
+
+> [!IMPORTANT]
+> **DW Scanner checks all the columns of a table in one query that is parsed once and makes one pass over the data, instead of running one query per column.**
+
+The obvious way to validate a fact table runs one query per `*_WID` column:
+
+```sql
+SELECT COUNT(*) FROM W_SALES_ORDER_LINE_F WHERE ACCOUNT_REP_WID IS NULL;
+SELECT COUNT(*) FROM W_SALES_ORDER_LINE_F WHERE ACCOUNT_REP_WID = 0;
+SELECT COUNT(*) FROM W_SALES_ORDER_LINE_F o WHERE NOT EXISTS (SELECT 1 FROM W_EMPLOYEE_D ...);
+-- ...repeat for 40-60 WID columns, then for each DATASOURCE_NUM_ID
+```
+
+On a large fact table that means more than 150 full scans and as many hard parses. DW Scanner generates **a single statement per table** in which every column contributes conditional counters to one select list:
+
+```sql
+SELECT /*+ PARALLEL (4) */
+  COUNT(DECODE(ACCOUNT_REP_WID,NULL,1,NULL)) C1_NULL,
+  COUNT(DECODE(ACCOUNT_REP_WID,0,1,NULL))    C1_ZERO,
+  COUNT(CASE WHEN ... orphan lookup ... END)  C1_OTHER,
+  COUNT(DECODE(BOOKED_ON_DT_WID,NULL,1,NULL)) C2_NULL,
+  ...                                          -- every *_WID, ETL_PROC_WID, exchange rate
+  DATASOURCE_NUM_ID, COUNT(1) COUNT_ALL
+FROM W_SALES_ORDER_LINE_F O
+WHERE ROW_WID <> 0
+GROUP BY DATASOURCE_NUM_ID
+```
+
+| | Query per column | DW Scanner |
+|---|---|---|
+| Statements parsed per table | 3 × columns × data sources | **1** |
+| Full scans of the fact table | 3 × columns | **1** (parallel) |
+| Results per data source | extra queries | free, via `GROUP BY` |
+| Orphan lookups | separate anti-joins | indexed scalar subquery in the same pass |
+
+The same approach is used for the integrity checks. Duplicates on the standard key, on the unique index, SCD history depth, unspecified rows and invalid data sources all come back as **six metrics from one `SELECT`**, using `COUNT(DISTINCT a||'|'||b)` instead of separate `GROUP BY … HAVING` queries. SCD2 validation evaluates **six rules in one pass** by summing them into a bitmask. The result is about three statements per table no matter how wide the table is, which made a full scan of the BI Apps warehouse practical in one run.
+
+Details: [Dynamic SQL Explained → §3](Dynamic%20SQL%20Explained.md#3-wid--etl--exchange-rate-check-sql-that-writes-plsql-l366l488).
+
 ## BI Apps concepts in 30 seconds
 
 | Concept | Meaning |

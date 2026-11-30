@@ -9,6 +9,9 @@ The scanner never contains a query for a specific table. For each table in its t
 3. **Builds** SQL text by concatenation, keeping the same predicates to reuse later as drill-down queries.
 4. **Runs** it with `EXECUTE IMMEDIATE`, logging the text first so a failure can be reproduced.
 
+> [!IMPORTANT]
+> **The core idea is one parse and one scan per check type.** Each table gets one statement for every WID, ETL and exchange-rate column (§3), one for all key and integrity metrics (§4), and one for all SCD2 rules (§5). That is about three queries per table, however many columns it has.
+
 Five kinds of dynamic statement are generated, in this order.
 
 ---
